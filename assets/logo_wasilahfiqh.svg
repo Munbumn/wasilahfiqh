@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Outer 45-deg rotated square (UIN Ocean Blue #127ec6) -->
+  <rect x="13" y="13" width="38" height="38" rx="6" transform="rotate(45 32 32)" fill="#127ec6"/>
+  <!-- Inner upright square (UIN Leaf Green #85c441) forming classic minimalist 8-point Islamic star -->
+  <rect x="14" y="14" width="36" height="36" rx="6" fill="#85c441"/>
+  <!-- Minimalist 4-point AI Sparkle (White) -->
+  <path d="M32 19C33.4 26.3 37.7 30.6 45 32C37.7 33.4 33.4 37.7 32 45C30.6 37.7 26.3 33.4 19 32C26.3 30.6 30.6 26.3 32 19Z" fill="#ffffff"/>
+  <!-- Subtle UIN Star Bronze center dot (#928371) -->
+  <circle cx="32" cy="32" r="2.5" fill="#928371"/>
+</svg>

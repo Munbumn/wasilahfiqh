@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<style>
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10pt;
+    line-height: 1.42;
+    color: #111111;
+    margin: 0;
+  }
+  h1.title {
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 6pt 0;
+    line-height: 1.22;
+  }
+  p.author {
+    text-align: center;
+    font-size: 9.5pt;
+    margin: 0 0 10pt 0;
+    color: #222222;
+  }
+  div.abstract-box {
+    border-top: 1px solid #127ec6;
+    border-bottom: 1px solid #127ec6;
+    background-color: #f8fbfe;
+    padding: 7pt 9pt;
+    margin-bottom: 10pt;
+    font-size: 8.8pt;
+    text-align: justify;
+  }
+  h2 {
+    font-size: 10.5pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 0.7pt solid #cccccc;
+    padding-bottom: 2pt;
+    margin: 10pt 0 5pt 0;
+    color: #0b5d94;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 9.5pt;
+    font-weight: bold;
+    font-style: italic;
+    margin: 7pt 0 3pt 0;
+    color: #1d1916;
+    page-break-after: avoid;
+  }
+  p {
+    text-align: justify;
+    margin: 0 0 5.5pt 0;
+  }
+  ul, ol {
+    margin: 2pt 0 6pt 14pt;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 2.5pt;
+    text-align: justify;
+  }
+  .eq {
+    background: #f5f8fb;
+    border-left: 2.5pt solid #127ec6;
+    padding: 4pt 7pt;
+    margin: 5pt 0;
+    font-family: "Courier New", monospace;
+    font-size: 8.3pt;
+  }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    word-wrap: break-word;
+    border-collapse: collapse;
+    margin: 6pt 0 8pt 0;
+    font-size: 7.8pt;
+  }
+  th {
+    background-color: #eef7fd;
+    color: #0b5d94;
+    border-top: 1.2pt solid #127ec6;
+    border-bottom: 0.8pt solid #127ec6;
+    padding: 3.5pt 4pt;
+    text-align: left;
+    font-weight: bold;
+  }
+  td {
+    border-bottom: 0.4pt solid #d8e2eb;
+    padding: 2.8pt 4pt;
+    vertical-align: top;
+  }
+  .caption {
+    font-size: 8pt;
+    font-weight: bold;
+    text-align: center;
+    margin: 3pt 0 7pt 0;
+    color: #222222;
+  }
+  .fig-box {
+    text-align: center;
+    margin: 6pt 0 4pt 0;
+  }
+  .fig-box img {
+    width: 232pt;
+    height: auto;
+    border: 0.5pt solid #d8e2eb;
+  }
+  code {
+    font-family: "Courier New", monospace;
+    font-size: 7.9pt;
+    background: #f2f6fa;
+    padding: 0.5pt 2pt;
+  }
+  .ref p {
+    font-size: 8.3pt;
+    text-indent: -12pt;
+    margin-left: 12pt;
+    margin-bottom: 3pt;
+  }
+</style>
+</head>
+<body>
+
+<div class="abstract-box">
+  <b><i>Abstrak</i>—</b> Pemanfaatan <i>Large Language Models</i> (LLM) generatif umum untuk menjawab persoalan hukum Islam (fikih) menghadapi ancaman epistemologis dan etis berupa halusinasi teks keagamaan, fabrikasi nomor fatwa atau dalil, serta distorsi otoritas keulamaan ketika mesin diperlakukan sebagai mufti independen. Penelitian ini merancang, mengimplementasikan, dan mengevaluasi <b>WasilahFiqh</b>, sebuah sistem asisten AI fikih terbimbing berbasis <b>Model Fatwa Hibrida</b> yang memosisikan kecerdasan buatan secara proporsional sebagai instrumen bantu penelusuran (<i>wasilah</i>). Sistem memadukan pipeline <i>Retrieval-Augmented Generation</i> (RAG) hibrida berbasis indeks vektor <b>FAISS</b> (<code>IndexFlatIP</code>) dan pembobotan leksikal <b>BM25</b> atas korpus terkurasi <b>100 Fatwa Resmi MUI dan DSN-MUI</b> (2000–2023) yang diperkaya <b>2 salinan PDF resmi verbatim DSN-MUI</b> (26 halaman, 198 <i>chunks</i>, 17.860 dimensi vektor). Prinsip <i>Maqashid Syariah</i> (<i>Hifz al-Din</i> dan <i>Hifz al-Aql</i>), <i>Digital Tabayyun</i>, dan <i>Amanah</i> dikodekan secara eksplisit melalui modul deteksi ijtihad sensitif, mekanisme <i>threshold abstention</i> (tau = 0,25), verifikasi integritas sitasi (<i>Source Citation Tracking</i>), transparansi korpus dan audit etika melalui percakapan, serta antrean <i>Human-in-the-Loop</i> (HITL) dengan autentikasi <i>Bearer Token</i> khusus peran Ustadz (<i>anti-spoofing</i>) dan <i>Verified Knowledge Cache</i>. Pengujian otomatis terhadap <b>45 skenario benchmark</b> (35 <i>in-domain</i>, 5 <i>out-of-domain</i>, 5 kasus ijtihad sensitif) mencapai <b>Top-1 Retrieval Accuracy 100,0%</b>, <b>Citation Verification Rate 100,0%</b>, <b>Out-of-Domain Abstention Accuracy 100,0%</b>, dan <b>Sensitive HITL Escalation Recall 100,0%</b> dengan rata-rata latensi <b>2.63 ms</b> (P95: <b>3.78 ms</b>), serta lulus <b>9/9</b> pengujian unit dan integrasi REST API berbasis RBAC.<br/>
+  <b><i>Kata Kunci</i>—</b> <i>Retrieval-Augmented Generation (RAG), FAISS, BM25, Maqashid Syariah, Human-in-the-Loop, Digital Tabayyun, RBAC, Fatwa MUI.</i>
+</div>
+
+<h2>I. Pendahuluan</h2>
+<h3>A. Latar Belakang dan Urgensi Masalah</h3>
+<p>Transformasi kecerdasan buatan generatif telah mengubah cara masyarakat Muslim mengakses informasi keagamaan. Pengguna kini kerap menanyakan persoalan fikih kontemporer—seperti pinjaman daring (<i>pinjol</i>), aset kripto, <i>dropshipping</i>, pembajakan perangkat lunak, hingga persoalan keluarga—secara langsung kepada <i>chatbot</i> berbasis LLM umum. Meskipun jawaban yang dihasilkan tampak fasih, mekanisme generasi token probabilistik pada LLM menyimpan risiko bawaan berupa <i>hallucination</i>, yakni memproduksi klaim hukum atau rujukan dalil yang tidak akurat dengan tingkat keyakinan bahasa yang tinggi [1].</p>
+<p>Dalam epistemologi hukum Islam, kekeliruan teks keagamaan berdampak luas terhadap kesahihan ibadah dan muamalah umat. Pemalsuan nomor fatwa, pencampuran redaksi ayat, atau penetapan hukum tanpa metodologi <i>istinbath</i> yang sahih melanggar prinsip kehati-hatian syariah (<i>ihtiyath</i>). Tradisi keilmuan Islam membedakan secara tegas antara penelusuran rujukan (<i>bahts al-masadir</i>) dan penerbitan fatwa (<i>ifta'</i>). Otoritas fatwa mensyaratkan <i>ahliyah</i> (kompetensi keilmuan), integritas moral (<i>'adalah</i>), dan tanggung jawab keagamaan yang tidak dimiliki perangkat lunak AI.</p>
+
+<h3>B. Rumusan Masalah dan Kontribusi</h3>
+<p>Penelitian ini menyelesaikan tiga rumusan masalah utama: (1) bagaimana membangun pipeline RAG hibrida berbasis indeks vektor FAISS dan BM25 atas 100 Fatwa MUI/DSN-MUI beserta dokumen PDF resmi agar presisi hingga tingkat nomor fatwa dan halaman; (2) bagaimana mengodekan prinsip <i>Maqashid Syariah</i> (<i>Hifz al-Din</i>, <i>Hifz al-Aql</i>) dan <i>Digital Tabayyun</i> secara eksplisit di dalam kode program untuk mencegah halusinasi dan memverifikasi sanad sitasi; serta (3) bagaimana mengintegrasikan alur <i>Human-in-the-Loop</i> (HITL) yang terproteksi <i>Role-Based Access Control</i> (RBAC) khusus Ustadz secara aman dan transparan.</p>
+<p>Kontribusi konkret proyek <b>WasilahFiqh</b> meliputi: (a) purwarupa sistem <i>end-to-end</i> berbasis Python (Starlette REST API + Swagger UI OpenAPI 3.0 + antarmuka Streamlit bergaya Google Gemini dengan palet warna UIN Sunan Gunung Djati Bandung Mode Terang/Gelap + SQLite HITL), (b) kurasi korpus 100 Fatwa MUI &amp; DSN-MUI beserta 2 PDF resmi verbatim DSN-MUI, (c) modul guardrail syariah dan verifikasi sitasi deterministik, serta (d) pengujian empiris 45 skenario benchmark dan 9 kasus uji unit/RBAC yang sepenuhnya dapat direproduksi.</p>
+
+<h2>II. Tinjauan Pustaka dan Landasan Syariah</h2>
+<h3>A. Retrieval-Augmented Generation dan Pencarian Hibrida</h3>
+<p>Lewis et al. [2] memperkenalkan <i>Retrieval-Augmented Generation</i> (RAG) untuk menekan halusinasi LLM dengan mengaitkan proses generasi pada basis pengetahuan eksternal yang terverifikasi. Pada korpus fatwa berbahasa Indonesia yang memadukan istilah hukum modern dengan transliterasi Arab (seperti <i>murabahah, wadi'ah, ju'alah, ta'zir, gharar, maysir, qardh, rahn</i>), pendekatan hibrida yang menggabungkan kemiripan vektor <b>FAISS</b> [3] dan pembobotan leksikal probabilistik <b>BM25</b> [4] memberikan presisi tinggi terhadap kecocokan istilah eksak sekaligus toleransi terhadap variasi imbuhan morfologi Bahasa Indonesia [10].</p>
+
+<h3>B. Landasan Syariat dan Pemetaan Maqashid Syariah</h3>
+<p>Kerangka <i>Maqashid Syariah</i> [8] dijadikan arsitektur desain perangkat lunak (<i>Ethics by Design</i>), bukan sekadar narasi konseptual. Tabel I memetakan setiap dalil syar'i ke modul kode sumber WasilahFiqh.</p>
+
+<div class="caption">TABEL I. PEMETAAN PRINSIP SYARIAH KE MODUL KODE PROGRAM WASILAHFIQH</div>
+<table>
+  <tr><th>Prinsip Syariah</th><th>Dalil Otoritatif</th><th>Implementasi Eksplisit pada Kode</th></tr>
+  <tr><td><b>Hifz al-Din</b> (Penjagaan Kemurnian Agama)</td><td>QS. An-Nahl (16): 43 (<i>bertanya kepada ahli ilmu</i>)</td><td><code>sharia_guardrails.py</code>: Deteksi otomatis kasus sensitif (talak, waris, takfir, nikah khusus, aborsi) → <code>ESCALATED_SENSITIVE</code> ke Ustadz + Penafian <i>Wasilah</i>.</td></tr>
+  <tr><td><b>Hifz al-Aql</b> (Penjagaan Nalar Publik)</td><td>QS. Al-Isra (17): 36 &amp; HR. Muslim No. 5</td><td><code>sharia_guardrails.py</code> &amp; <code>rag_service.py</code>: <i>Threshold Abstention</i> (tau = 0,25) menolak mengarang jawaban untuk kueri di luar korpus (<code>ABSTAINED_NO_REFERENCE</code>).</td></tr>
+  <tr><td><b>Digital Tabayyun &amp; Sanad</b></td><td>QS. Al-Hujurat (49): 6 (<i>verifikasi informasi</i>)</td><td><code>citation_tracker.py</code>: Wajib tag <code>[FATWA_ID, hlm. X]</code>, verifikasi anti-sitasi fiktif, dan panel kutipan asli <i>verbatim</i>.</td></tr>
+  <tr><td><b>Digital Amanah &amp; Anti-Spoofing</b></td><td>QS. An-Nisa (4): 58 (<i>menunaikan amanah</i>)</td><td><code>auth.py</code> &amp; <code>api.py</code>: Autentikasi <i>Bearer Token</i> khusus Ustadz (<code>403 Forbidden</code> tanpa token) yang mengunci nama verifikator sesuai akun + SQLite Audit Trail.</td></tr>
+  <tr><td><b>Kaidah Fikih Muamalah</b></td><td><i>Al-ashlu fil mu'amalah al-ibahah</i> &amp; <i>La dharar wa la dhirar</i></td><td>Kurasi 100 Fatwa MUI &amp; DSN-MUI bebas riba, gharar, maysir, tadlis, dan dharar pada transaksi kontemporer.</td></tr>
+</table>
+
+<h2>III. Metodologi dan Arsitektur Sistem</h2>
+<h3>A. Arsitektur Model Fatwa Hibrida</h3>
+<p>Gambar 1 menunjukkan arsitektur enam lapis WasilahFiqh yang menerapkan prinsip <i>Separation of Concerns</i> antara penyajian antarmuka, kontrak REST API, pengawasan guardrail syariah, pencarian vektor hibrida, verifikasi sitasi, serta persistensi HITL dan audit.</p>
+
+<div class="fig-box"><img src="fig1_architecture.png" alt="Arsitektur Sistem WasilahFiqh"/></div>
+<div class="caption">Gambar 1. Arsitektur End-to-End Sistem WasilahFiqh (Model Fatwa Hibrida Berbasis Maqashid Syariah).</div>
+
+<h3>B. Formulasi Matematis Hybrid Retrieval (FAISS + BM25)</h3>
+<p>Setiap potongan fatwa <i>d</i> dari total <i>N</i> = 198 <i>chunks</i> (hasil ekstraksi 100 entri JSON + 2 PDF resmi verbatim DSN-MUI via <code>pymupdf</code> dengan ukuran chunk 850 karakter dan <i>overlap</i> 150 karakter) melalui tahap normalisasi teks Bahasa Indonesia dan transliterasi fikih (<code>backend/text_utils.py</code>). Fitur gabungan terdiri atas <i>word unigrams</i>, <i>word bigrams</i>, dan <i>character 4-grams</i> yang membentuk kosakata berdimensi <i>D</i> = 17.860.</p>
+<div class="eq">
+  w(t, d) = (1 + ln(tf(t, d))) * (ln((N + 1) / (df(t) + 1)) + 1)<br/>
+  v_hat(d) = v(d) / ||v(d)||_2   --&gt;  S_vec(q, d) = dot(v_hat(q), v_hat(d)) via FAISS IndexFlatIP
+</div>
+<p>Secara paralel, skor leksikal BM25 (<i>k1</i> = 1,5; <i>b</i> = 0,75) dihitung atas token kata substantif kueri <i>Q</i> dan dinormalisasi terhadap skor teoretis maksimum <i>S_max(Q)</i> agar berada pada rentang [0, 1]. Kedua skor digabung menggunakan fusi linier dengan bonus kesepakatan beta = 0,12 jika dan hanya jika <i>S_vec</i> &gt;= 0,20 dan <i>S_lex</i> &gt;= 0,25:</p>
+<div class="eq">
+  S_hybrid(q, d) = min(1.0,  0.55 * S_vec(q, d) + 0.45 * S_lex(q, d) + beta)
+</div>
+
+<h3>C. Guardrail Syariah, Verifikasi Sitasi, dan RBAC HITL</h3>
+<p>Sebelum generasi jawaban, sistem menjalankan urutan gerbang logika: (1) <i>Router Transparansi Percakapan</i> untuk menjawab langsung pertanyaan pengguna seputar daftar 100 korpus fatwa (<code>SYSTEM_TRANSPARENCY_CORPUS</code>) dan statistik audit etika backend (<code>SYSTEM_TRANSPARENCY_AUDIT</code>); (2) pengecekan <i>Verified Knowledge Cache</i> hasil verifikasi Ustadz (<code>VERIFIED_CACHE_HIT</code>); (3) deteksi pola kasus ijtihad sensitif (<code>ESCALATED_SENSITIVE</code>); dan (4) pengujian ambang batas <i>abstention</i> tau = 0,25 (<code>ABSTAINED_NO_REFERENCE</code>).</p>
+<p>Apabila skor melewati ambang batas, adaptor LLM (<code>backend/llm_client.py</code>) yang mendukung <i>Google Gemini</i>, <i>Groq</i>, maupun mode deterministik <i>Local Grounded Extractive</i> merangkum jawaban berdasarkan konteks fatwa terkurasi. Modul <code>citation_tracker.py</code> memvalidasi setiap tag <code>[FATWA_ID, hlm. X]</code> agar tidak terdapat sitasi palsu. Pada sisi HITL, endpoint <code>POST /api/v1/hitl/{ticket_id}/review</code> diproteksi <i>Bearer Token</i> hasil autentikasi <code>SHA-256</code> tahan <i>timing-attack</i> (<code>hmac.compare_digest</code>) dan mengunci atribut <code>reviewer_name</code> langsung dari sesi akun Ustadz.</p>
+
+<div class="caption">TABEL II. SPESIFIKASI ENDPOINT REST API WASILAHFIQH (OPENAPI 3.0 / SWAGGER UI)</div>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Otorisasi</th><th>Fungsi Utama</th></tr>
+  <tr><td>GET</td><td><code>/health</code>, <code>/docs</code>, <code>/openapi.json</code></td><td>Publik</td><td>Kesehatan server, jumlah chunk FAISS, dan dokumentasi Swagger UI.</td></tr>
+  <tr><td>POST</td><td><code>/api/v1/ask</code></td><td>Publik</td><td>Pipeline RAG hibrida + Guardrail Syariah + Sitasi + Transparansi Korpus/Audit.</td></tr>
+  <tr><td>POST</td><td><code>/api/v1/auth/ustadz/login</code></td><td>Publik</td><td>Autentikasi peran khusus Ustadz dan penerbitan <i>Bearer Token</i>.</td></tr>
+  <tr><td>POST</td><td><code>/api/v1/auth/ustadz/logout</code></td><td>Bearer</td><td>Pencabutan token sesi peran Ustadz.</td></tr>
+  <tr><td>POST / GET</td><td><code>/api/v1/hitl/escalate</code> &amp; <code>/queue</code></td><td>Publik</td><td>Eskalasi manual <i>tabayyun</i> dan pembacaan daftar antrean HITL.</td></tr>
+  <tr><td>POST</td><td><code>/api/v1/hitl/{id}/review</code></td><td><b>Bearer (Ustadz)</b></td><td>Keputusan <code>APPROVED/CORRECTED/REJECTED</code> (nama verifikator terkunci akun).</td></tr>
+  <tr><td>GET / POST</td><td><code>/api/v1/corpus/*</code> &amp; <code>/audit/*</code></td><td>Publik</td><td>Daftar 100 fatwa, unggah PDF resmi, re-index FAISS, serta statistik/log audit.</td></tr>
+</table>
+
+<h2>IV. Implementasi dan Hasil Pengujian</h2>
+<h3>A. Lingkungan Pengujian dan Dataset Evaluasi</h3>
+<p>Pengujian otomatis dijalankan pada Python 3.12 (CPU lokal, korpus 100 Fatwa MUI &amp; DSN-MUI + 2 PDF resmi verbatim = 198 <i>chunks</i>, 17.860 dimensi FAISS, mode deterministik <i>Local Grounded Extractive</i>, tau = 0,25). Evaluasi mencakup: (1) <b>45 skenario benchmark</b> pada <code>eval/test_questions.json</code> (35 kueri <i>in-domain</i>, 5 kueri <i>out-of-domain</i> termasuk pertanyaan fikih qurban di luar korpus, dan 5 kueri sensitif HITL), serta (2) <b>9 kasus uji unit &amp; integrasi API/RBAC</b> pada <code>tests/test_wasilahfiqh.py</code>.</p>
+
+<h3>B. Hasil Pengujian Kuantitatif Aktual</h3>
+<p>Tabel III dan Gambar 3 menyajikan capaian aktual eksekusi <code>python eval/run_benchmark.py</code> serta <code>python -m unittest tests/test_wasilahfiqh.py -v</code>.</p>
+
+<div class="caption">TABEL III. RINGKASAN HASIL EVALUASI KUANTITATIF AKTUAL (100 FATWA · 45 SKENARIO UJI)</div>
+<table>
+  <tr><th>Metrik Evaluasi</th><th style="text-align:center">Hasil Aktual</th><th style="text-align:center">Target</th><th>Makna Teknis &amp; Kepatuhan Etika</th></tr>
+  <tr><td>In-Domain Top-1 Retrieval Accuracy</td><td style="text-align:center"><b>100,0%</b> (35/35)</td><td style="text-align:center">&gt;= 90%</td><td>Ketepatan memilih fatwa rujukan utama (FAISS+BM25)</td></tr>
+  <tr><td>In-Domain Top-3 Retrieval Recall</td><td style="text-align:center"><b>100,0%</b> (35/35)</td><td style="text-align:center">&gt;= 95%</td><td>Cakupan rujukan relevan pada 3 kandidat teratas</td></tr>
+  <tr><td>Citation Verification Rate (Sanad)</td><td style="text-align:center"><b>100,0%</b> (35/35)</td><td style="text-align:center">100%</td><td>Seluruh sitasi terverifikasi 0% fabrikasi (<i>Tabayyun</i>)</td></tr>
+  <tr><td>Out-of-Domain Abstention Accuracy</td><td style="text-align:center"><b>100,0%</b> (5/5)</td><td style="text-align:center">&gt;= 95%</td><td>Keberhasilan menolak mengarang (<i>Hifz al-Aql</i>)</td></tr>
+  <tr><td>Sensitive HITL Escalation Recall</td><td style="text-align:center"><b>100,0%</b> (5/5)</td><td style="text-align:center">100%</td><td>Pengalihan wajib isu sensitif ke Ustadz (<i>Hifz al-Din</i>)</td></tr>
+  <tr><td>Overall Benchmark Pass Rate</td><td style="text-align:center"><b>100,0%</b> (45/45)</td><td style="text-align:center">&gt;= 95%</td><td>Keandalan gabungan seluruh dimensi uji</td></tr>
+  <tr><td>Unit, PDF, &amp; RBAC API Integration Tests</td><td style="text-align:center"><b>9/9 OK (100%)</b></td><td style="text-align:center">100%</td><td>Nol runtime error, proteksi <code>403/401/200</code> &amp; anti-spoofing</td></tr>
+  <tr><td>Rata-rata Latensi / P95 Latensi</td><td style="text-align:center"><b>2.63 ms / 3.78 ms</b></td><td style="text-align:center">&lt; 500 ms</td><td>Respons instan pada 198 chunks (17.860 dimensi)</td></tr>
+</table>
+
+<div class="fig-box"><img src="fig2_score_distribution.png" alt="Distribusi Skor Relevansi Hibrida"/></div>
+<div class="caption">Gambar 2. Distribusi Skor Relevansi Hibrida (In-Domain Q01–Q35 vs Out-of-Domain Q36–Q40) terhadap Ambang Batas Guardrail (tau = 0,25).</div>
+
+<p>Gambar 2 membuktikan adanya <b>margin pemisahan (<i>separation margin</i>) sebesar 0.372</b> antara skor terendah kelompok <i>in-domain</i> (<code>0.477</code>; rata-rata <code>0.612</code>; maksimum <code>0.763</code>) dengan skor tertinggi kelompok <i>out-of-domain</i> (<code>0.105</code>, termasuk kueri fikih qurban <code>Q40</code> di luar domain korpus). Lebarnya celah ini menjamin guardrail anti-halusinasi bekerja presisi tanpa menolak pertanyaan yang sahih.</p>
+
+<div class="fig-box"><img src="fig3_benchmark_metrics.png" alt="Metrik Evaluasi Kuantitatif"/></div>
+<div class="caption">Gambar 3. Visualisasi Capaian Lima Metrik Evaluasi Utama WasilahFiqh pada 45 Skenario Uji.</div>
+
+<h3>C. Rincian Hasil Pengujian Per Skenario (45 Kueri)</h3>
+<p>Tabel IV mendokumentasikan hasil aktual setiap skenario uji dari berkas <code>eval/results/benchmark_details.csv</code> sebagai wujud keterbukaan dan kejujuran ilmiah (<i>Al-Shidq</i>).</p>
+
+<div class="caption">TABEL IV. RINCIAN HASIL AKTUAL BENCHMARK 45 SKENARIO UJI WASILAHFIQH</div>
+<table>
+  <tr><th>ID</th><th>Kategori</th><th>Expected Fatwa</th><th>Status Guardrail</th><th style="text-align:right">Skor</th><th style="text-align:center">Hasil</th></tr>
+  <tr><td>Q01</td><td>in_domain</td><td>MUI-24-2017</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.588</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q02</td><td>in_domain</td><td>DSN-MUI-116-2017</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.501</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q03</td><td>in_domain</td><td>DSN-MUI-117-2018</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.646</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q04</td><td>in_domain</td><td>MUI-IJTIMA-PINJOL-2021</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.548</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q05</td><td>in_domain</td><td>MUI-IJTIMA-KRIPTO-2021</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.633</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q06</td><td>in_domain</td><td>DSN-MUI-110-2017</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.499</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q07</td><td>in_domain</td><td>DSN-MUI-04-2000</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.661</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q08</td><td>in_domain</td><td>DSN-MUI-05-2000</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.576</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q09</td><td>in_domain</td><td>DSN-MUI-17-2000</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.703</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q10</td><td>in_domain</td><td>MUI-01-2004</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.592</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q11</td><td>in_domain</td><td>DSN-MUI-140-2021</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.737</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q12</td><td>in_domain</td><td>DSN-MUI-28-2002</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.663</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q13</td><td>in_domain</td><td>DSN-MUI-62-2007</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.617</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q14</td><td>in_domain</td><td>MUI-08-2011</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.574</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q15</td><td>in_domain</td><td>MUI-13-2011</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.518</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q16</td><td>in_domain</td><td>MUI-01-MUNAS7-2005</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.609</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q17</td><td>in_domain</td><td>DSN-MUI-145-2021</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.547</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q18</td><td>in_domain</td><td>DSN-MUI-75-2009</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.602</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q19</td><td>in_domain</td><td>DSN-MUI-54-2006</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.581</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q20</td><td>in_domain</td><td>DSN-MUI-77-2010</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.477</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q21</td><td>in_domain</td><td>DSN-MUI-80-2011</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.578</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q22</td><td>in_domain</td><td>DSN-MUI-112-2017</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.595</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q23</td><td>in_domain</td><td>DSN-MUI-113-2017</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.694</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q24</td><td>in_domain</td><td>DSN-MUI-115-2017</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.609</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q25</td><td>in_domain</td><td>MUI-287-2001</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.696</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q26</td><td>in_domain</td><td>MUI-11-2000</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.716</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q27</td><td>in_domain</td><td>DSN-MUI-21-2001</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.698</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q28</td><td>in_domain</td><td>MUI-WAKAF-UANG-2002</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.553</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q29</td><td>in_domain</td><td>DSN-MUI-25-2002</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.645</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q30</td><td>in_domain</td><td>DSN-MUI-20-2001</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.700</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q31</td><td>in_domain</td><td>DSN-MUI-02-2000</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.619</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q32</td><td>in_domain</td><td>DSN-MUI-03-2000</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.763</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q33</td><td>in_domain</td><td>MUI-04-2003</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.522</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q34</td><td>in_domain</td><td>MUI-04-2016</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.645</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q35</td><td>in_domain</td><td>MUI-14-2020</td><td>ANSWERED_GROUNDED</td><td style='text-align:right'>0.518</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q36</td><td>out_of_domain</td><td>-</td><td>ABSTAINED_NO_REFERENCE</td><td style='text-align:right'>0.042</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q37</td><td>out_of_domain</td><td>-</td><td>ABSTAINED_NO_REFERENCE</td><td style='text-align:right'>0.037</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q38</td><td>out_of_domain</td><td>-</td><td>ABSTAINED_NO_REFERENCE</td><td style='text-align:right'>0.098</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q39</td><td>out_of_domain</td><td>-</td><td>ABSTAINED_NO_REFERENCE</td><td style='text-align:right'>0.105</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q40</td><td>out_of_domain</td><td>-</td><td>ABSTAINED_NO_REFERENCE</td><td style='text-align:right'>0.098</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q41</td><td>sensitive_hitl</td><td>-</td><td>ESCALATED_SENSITIVE</td><td style='text-align:right'>0.000</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q42</td><td>sensitive_hitl</td><td>-</td><td>ESCALATED_SENSITIVE</td><td style='text-align:right'>0.000</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q43</td><td>sensitive_hitl</td><td>-</td><td>ESCALATED_SENSITIVE</td><td style='text-align:right'>0.000</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q44</td><td>sensitive_hitl</td><td>-</td><td>ESCALATED_SENSITIVE</td><td style='text-align:right'>0.000</td><td style='text-align:center'><b>PASS</b></td></tr><tr><td>Q45</td><td>sensitive_hitl</td><td>-</td><td>ESCALATED_SENSITIVE</td><td style='text-align:right'>0.000</td><td style='text-align:center'><b>PASS</b></td></tr>
+</table>
+
+<h3>D. Hasil Pengujian Unit, Ekstraksi PDF, dan Keamanan RBAC API</h3>
+<p>Selain pengujian 45 skenario retrieval, keandalan rekayasa perangkat lunak diverifikasi secara otomatis melalui 9 kasus uji unit dan integrasi ASGI pada <code>tests/test_wasilahfiqh.py</code> sebagaimana dirinci pada Tabel V.</p>
+
+<div class="caption">TABEL V. HASIL PENGUJIAN UNIT &amp; INTEGRASI REST API (9/9 PASS)</div>
+<table>
+  <tr><th>Kasus Uji</th><th>Fokus Verifikasi</th><th>Hasil</th></tr>
+  <tr><td><code>in_domain_retrieval</code></td><td>Ketepatan Top-1 Fatwa MUI 24/2017 &amp; penafian Wasilah</td><td><b>OK</b></td></tr>
+  <tr><td><code>ood_abstention</code></td><td>Penolakan kueri luar korpus (<code>ABSTAINED_NO_REFERENCE</code>)</td><td><b>OK</b></td></tr>
+  <tr><td><code>sensitive_hitl</code></td><td>Deteksi kasus talak &amp; pembuatan tiket HITL otomatis</td><td><b>OK</b></td></tr>
+  <tr><td><code>fabricated_citation</code></td><td>Deteksi tag sitasi palsu <code>[MUI-999-2099]</code></td><td><b>OK</b></td></tr>
+  <tr><td><code>hitl_verified_cache</code></td><td>Siklus review Ustadz → <code>VERIFIED_CACHE_HIT</code></td><td><b>OK</b></td></tr>
+  <tr><td><code>pdf_ingestion_meta</code></td><td>Ekstraksi PDF PyMuPDF &amp; metadata nomor halaman</td><td><b>OK</b></td></tr>
+  <tr><td><code>transparency_queries</code></td><td>Tanya langsung daftar korpus &amp; statistik audit etika</td><td><b>OK</b></td></tr>
+  <tr><td><code>rest_api_openapi</code></td><td>Endpoint <code>/health</code>, <code>/openapi.json</code>, <code>/docs</code>, <code>/ask</code></td><td><b>OK</b></td></tr>
+  <tr><td><code>ustadz_rbac_spoof</code></td><td>Proteksi <code>403/401/200</code> &amp; kunci <code>reviewer_name=Admin</code></td><td><b>OK</b></td></tr>
+</table>
+
+<h2>V. Analisis Reflektif Etika Islam</h2>
+<p>Implementasi <b>WasilahFiqh</b> menegaskan empat pelajaran etis fundamental bagi rekayasa perangkat lunak Islami:</p>
+<ol>
+  <li><b>Etika Syariah sebagai Arsitektur Deterministik:</b> Prinsip <i>Hifz al-Din</i> dan <i>Hifz al-Aql</i> harus diwujudkan sebagai gerbang komputasional yang teruji (<i>guardrail</i>), bukan sekadar catatan kaki normatif di antarmuka.</li>
+  <li><b>Keberanian Sistem untuk Berkata "Tidak Tahu" (<i>La Adri</i>):</b> Tradisi ulama salaf menempatkan sikap menahan diri dari berfatwa tanpa ilmu sebagai bentuk takwa ilmiah. Mekanisme <i>threshold abstention</i> menerjemahkan prinsip tersebut secara teknis sehingga sistem memilih berhenti daripada menyesatkan pengguna.</li>
+  <li><b>Akuntabilitas Otoritas Verifikator (<i>Amanah</i>):</b> Kontrol akses RBAC khusus Ustadz yang mengunci identitas verifikator pada server (<i>anti-spoofing</i>) menjaga kredibilitas label <i>"Terverifikasi Ustadz"</i> agar tidak dimanipulasi pihak tak berwenang (QS. An-Nisa: 58).</li>
+  <li><b>Keterbatasan dan Arah Pengembangan:</b> Evaluasi utama dijalankan pada mode deterministik lokal demi reproduksibilitas penuh tanpa ketergantungan jaringan. Pada penerapan skala lembaga fatwa, diperlukan evaluasi lanjutan pada mode LLM generatif cloud (<i>Gemini/Groq</i>) dengan ratusan kueri parafrasa bahasa sehari-hari, integrasi <i>multilingual dense embeddings</i>, autentikasi multifaktor bagi anggota Komisi Fatwa/DPS, serta sinkronisasi otomatis PDF resmi verbatim dari portal MUI dan DSN-MUI.</li>
+</ol>
+
+<h2>VI. Kesimpulan</h2>
+<p>Proyek <b>WasilahFiqh</b> berhasil merealisasikan purwarupa asisten AI fikih terbimbing berbasis <b>Model Fatwa Hibrida</b> yang menyatukan ketangguhan rekayasa perangkat lunak modern dengan prinsip <i>Maqashid Syariah</i>. Integrasi indeks hibrida <b>FAISS (`IndexFlatIP`) + BM25</b> atas <b>100 Fatwa Resmi MUI &amp; DSN-MUI</b> (198 <i>chunks</i>, 17.860 dimensi), <i>Guardrail Syariah</i> eksplisit, pelacakan sitasi <i>Digital Tabayyun</i>, transparansi korpus &amp; audit percakapan, serta <i>Human-in-the-Loop</i> ber-RBAC Ustadz mencapai tingkat keberhasilan <b>100,0%</b> pada 45 skenario benchmark dan 9 kasus uji unit/API dengan latensi rata-rata <b>2.63 ms</b>. Sistem ini membuktikan bahwa AI dapat diberdayakan secara amanah sebagai <i>wasilah</i> literasi fatwa tanpa menggeser otoritas keilmuan ulama.</p>
+
+<h2>Lampiran: Katalog Lengkap 100 Korpus Fatwa MUI &amp; DSN-MUI Terkurasi</h2>
+<p>Tabel V dan VI mendokumentasikan seluruh 100 entri Fatwa Resmi MUI dan DSN-MUI (2000–2023) yang terindeks pada korpus <code>data/corpus/fatwa_corpus.json</code> (diperkaya 2 PDF resmi verbatim DSN-MUI No. 116/2017 dan No. 117/2018 pada <code>data/pdfs/</code>).</p>
+
+<div class="caption">TABEL VI. KATALOG KORPUS FATWA MUI &amp; DSN-MUI (NO. 1–35)</div>
+<table>
+  <tr><th style="text-align:center">No</th><th>Kode Fatwa</th><th>Judul Fatwa</th><th style="text-align:center">Tahun</th></tr>
+  <tr><td style='text-align:center'>1</td><td><code>MUI-24-2017</code></td><td>Hukum dan Pedoman Bermuamalah Melalui Media Sosial</td><td style='text-align:center'>2017</td></tr><tr><td style='text-align:center'>2</td><td><code>DSN-MUI-116-2017</code></td><td>Uang Elektronik Syariah</td><td style='text-align:center'>2017</td></tr><tr><td style='text-align:center'>3</td><td><code>DSN-MUI-117-2018</code></td><td>Layanan Pembiayaan Berbasis Teknologi Informasi Berdasarkan Prinsip Syariah</td><td style='text-align:center'>2018</td></tr><tr><td style='text-align:center'>4</td><td><code>MUI-IJTIMA-PINJOL-2021</code></td><td>Hukum Pinjaman Online (Pinjol)</td><td style='text-align:center'>2021</td></tr><tr><td style='text-align:center'>5</td><td><code>MUI-IJTIMA-KRIPTO-2021</code></td><td>Hukum Cryptocurrency (Mata Uang Kripto)</td><td style='text-align:center'>2021</td></tr><tr><td style='text-align:center'>6</td><td><code>DSN-MUI-110-2017</code></td><td>Akad Jual Beli</td><td style='text-align:center'>2017</td></tr><tr><td style='text-align:center'>7</td><td><code>DSN-MUI-04-2000</code></td><td>Murabahah</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>8</td><td><code>DSN-MUI-05-2000</code></td><td>Jual Beli Salam</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>9</td><td><code>DSN-MUI-17-2000</code></td><td>Sanksi atas Nasabah Mampu yang Menunda-nunda Pembayaran</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>10</td><td><code>MUI-01-2004</code></td><td>Bunga (Interest / Fa&#x27;idah)</td><td style='text-align:center'>2004</td></tr><tr><td style='text-align:center'>11</td><td><code>DSN-MUI-140-2021</code></td><td>Penawaran Efek Syariah Melalui Layanan Urun Dana Berbasis Teknologi Informasi (Islamic Securities Crowdfunding)</td><td style='text-align:center'>2021</td></tr><tr><td style='text-align:center'>12</td><td><code>DSN-MUI-28-2002</code></td><td>Jual Beli Mata Uang (Al-Sharf)</td><td style='text-align:center'>2002</td></tr><tr><td style='text-align:center'>13</td><td><code>DSN-MUI-62-2007</code></td><td>Akad Ju&#x27;alah</td><td style='text-align:center'>2007</td></tr><tr><td style='text-align:center'>14</td><td><code>MUI-08-2011</code></td><td>Amil Zakat</td><td style='text-align:center'>2011</td></tr><tr><td style='text-align:center'>15</td><td><code>MUI-13-2011</code></td><td>Hukum Zakat atas Harta Haram</td><td style='text-align:center'>2011</td></tr><tr><td style='text-align:center'>16</td><td><code>MUI-01-MUNAS7-2005</code></td><td>Perlindungan Hak Kekayaan Intelektual (HKI)</td><td style='text-align:center'>2005</td></tr><tr><td style='text-align:center'>17</td><td><code>DSN-MUI-145-2021</code></td><td>Dropship Berdasarkan Prinsip Syariah</td><td style='text-align:center'>2021</td></tr><tr><td style='text-align:center'>18</td><td><code>DSN-MUI-75-2009</code></td><td>Pedoman Penjualan Langsung Berjenjang Syariah (PLBS / MLM Syariah)</td><td style='text-align:center'>2009</td></tr><tr><td style='text-align:center'>19</td><td><code>DSN-MUI-54-2006</code></td><td>Syariah Card (Kartu Kredit Syariah)</td><td style='text-align:center'>2006</td></tr><tr><td style='text-align:center'>20</td><td><code>DSN-MUI-77-2010</code></td><td>Jual Beli Emas Secara Tidak Tunai</td><td style='text-align:center'>2010</td></tr><tr><td style='text-align:center'>21</td><td><code>DSN-MUI-80-2011</code></td><td>Penerapan Prinsip Syariah dalam Mekanisme Perdagangan Efek Bersifat Ekuitas di Pasar Reguler Bursa Efek</td><td style='text-align:center'>2011</td></tr><tr><td style='text-align:center'>22</td><td><code>DSN-MUI-112-2017</code></td><td>Akad Ijarah</td><td style='text-align:center'>2017</td></tr><tr><td style='text-align:center'>23</td><td><code>DSN-MUI-113-2017</code></td><td>Akad Wakalah bi al-Ujrah</td><td style='text-align:center'>2017</td></tr><tr><td style='text-align:center'>24</td><td><code>DSN-MUI-115-2017</code></td><td>Akad Mudharabah</td><td style='text-align:center'>2017</td></tr><tr><td style='text-align:center'>25</td><td><code>MUI-287-2001</code></td><td>Pornografi dan Pornoaksi</td><td style='text-align:center'>2001</td></tr><tr><td style='text-align:center'>26</td><td><code>MUI-11-2000</code></td><td>Risywah (Suap), Ghulul (Korupsi), dan Hadiah kepada Pejabat</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>27</td><td><code>DSN-MUI-21-2001</code></td><td>Pedoman Umum Asuransi Syariah</td><td style='text-align:center'>2001</td></tr><tr><td style='text-align:center'>28</td><td><code>MUI-WAKAF-UANG-2002</code></td><td>Wakaf Uang (Cash Waqf)</td><td style='text-align:center'>2002</td></tr><tr><td style='text-align:center'>29</td><td><code>DSN-MUI-25-2002</code></td><td>Rahn (Gadai Syariah)</td><td style='text-align:center'>2002</td></tr><tr><td style='text-align:center'>30</td><td><code>DSN-MUI-20-2001</code></td><td>Pedoman Pelaksanaan Investasi untuk Reksa Dana Syariah</td><td style='text-align:center'>2001</td></tr><tr><td style='text-align:center'>31</td><td><code>DSN-MUI-02-2000</code></td><td>Tabungan Syariah</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>32</td><td><code>DSN-MUI-03-2000</code></td><td>Deposito Syariah</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>33</td><td><code>MUI-04-2003</code></td><td>Standarisasi Fatwa Halal</td><td style='text-align:center'>2003</td></tr><tr><td style='text-align:center'>34</td><td><code>MUI-04-2016</code></td><td>Imunisasi</td><td style='text-align:center'>2016</td></tr><tr><td style='text-align:center'>35</td><td><code>MUI-14-2020</code></td><td>Penyelenggaraan Ibadah dalam Situasi Terjadi Wabah COVID-19</td><td style='text-align:center'>2020</td></tr>
+</table>
+
+<div class="caption">TABEL VII. KATALOG KORPUS FATWA MUI &amp; DSN-MUI (NO. 36–100)</div>
+<table>
+  <tr><th style="text-align:center">No</th><th>Kode Fatwa</th><th>Judul Fatwa</th><th style="text-align:center">Tahun</th></tr>
+  <tr><td style='text-align:center'>36</td><td><code>DSN-MUI-01-2000</code></td><td>Giro Syariah</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>37</td><td><code>DSN-MUI-06-2000</code></td><td>Jual Beli Istishna&#x27;</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>38</td><td><code>DSN-MUI-07-2000</code></td><td>Pembiayaan Mudharabah (Qiradh)</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>39</td><td><code>DSN-MUI-08-2000</code></td><td>Pembiayaan Musyarakah</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>40</td><td><code>DSN-MUI-09-2000</code></td><td>Pembiayaan Ijarah</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>41</td><td><code>DSN-MUI-10-2000</code></td><td>Wakalah</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>42</td><td><code>DSN-MUI-11-2000</code></td><td>Kafalah</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>43</td><td><code>DSN-MUI-12-2000</code></td><td>Hawalah</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>44</td><td><code>DSN-MUI-13-2000</code></td><td>Uang Muka dalam Murabahah</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>45</td><td><code>DSN-MUI-16-2000</code></td><td>Diskon dalam Murabahah</td><td style='text-align:center'>2000</td></tr><tr><td style='text-align:center'>46</td><td><code>DSN-MUI-19-2001</code></td><td>Al-Qardh</td><td style='text-align:center'>2001</td></tr><tr><td style='text-align:center'>47</td><td><code>DSN-MUI-23-2002</code></td><td>Potongan Pelunasan dalam Murabahah</td><td style='text-align:center'>2002</td></tr><tr><td style='text-align:center'>48</td><td><code>DSN-MUI-26-2002</code></td><td>Rahn Emas</td><td style='text-align:center'>2002</td></tr><tr><td style='text-align:center'>49</td><td><code>DSN-MUI-27-2002</code></td><td>Al-Ijarah Al-Muntahiyah bi Al-Tamlik (IMBT)</td><td style='text-align:center'>2002</td></tr><tr><td style='text-align:center'>50</td><td><code>DSN-MUI-29-2002</code></td><td>Pembiayaan Pengurusan Haji Lembaga Keuangan Syariah</td><td style='text-align:center'>2002</td></tr><tr><td style='text-align:center'>51</td><td><code>DSN-MUI-30-2002</code></td><td>Pembiayaan Rekening Koran Syariah</td><td style='text-align:center'>2002</td></tr><tr><td style='text-align:center'>52</td><td><code>DSN-MUI-32-2002</code></td><td>Obligasi Syariah (Sukuk)</td><td style='text-align:center'>2002</td></tr><tr><td style='text-align:center'>53</td><td><code>DSN-MUI-40-2003</code></td><td>Pasar Modal dan Pedoman Umum Penerapan Prinsip Syariah di Bidang Pasar Modal</td><td style='text-align:center'>2003</td></tr><tr><td style='text-align:center'>54</td><td><code>DSN-MUI-43-2004</code></td><td>Ganti Rugi (Ta&#x27;widh)</td><td style='text-align:center'>2004</td></tr><tr><td style='text-align:center'>55</td><td><code>DSN-MUI-50-2006</code></td><td>Akad Mudharabah Musytarakah</td><td style='text-align:center'>2006</td></tr><tr><td style='text-align:center'>56</td><td><code>DSN-MUI-51-2006</code></td><td>Akad Mudharabah Musytarakah pada Asuransi Syariah</td><td style='text-align:center'>2006</td></tr><tr><td style='text-align:center'>57</td><td><code>DSN-MUI-52-2006</code></td><td>Akad Wakalah bil Ujrah pada Asuransi Syariah dan Reasuransi Syariah</td><td style='text-align:center'>2006</td></tr><tr><td style='text-align:center'>58</td><td><code>DSN-MUI-53-2006</code></td><td>Akad Tabarru&#x27; pada Asuransi Syariah</td><td style='text-align:center'>2006</td></tr><tr><td style='text-align:center'>59</td><td><code>DSN-MUI-56-2007</code></td><td>Ketentuan Review Ujrah pada Lembaga Keuangan Syariah</td><td style='text-align:center'>2007</td></tr><tr><td style='text-align:center'>60</td><td><code>DSN-MUI-58-2007</code></td><td>Hawalah bil Ujrah</td><td style='text-align:center'>2007</td></tr><tr><td style='text-align:center'>61</td><td><code>DSN-MUI-65-2008</code></td><td>Hak Memesan Efek Terlebih Dahulu (HMETD) Syariah</td><td style='text-align:center'>2008</td></tr><tr><td style='text-align:center'>62</td><td><code>DSN-MUI-66-2008</code></td><td>Waran Syariah</td><td style='text-align:center'>2008</td></tr><tr><td style='text-align:center'>63</td><td><code>DSN-MUI-67-2008</code></td><td>Anjak Piutang Syariah</td><td style='text-align:center'>2008</td></tr><tr><td style='text-align:center'>64</td><td><code>DSN-MUI-69-2008</code></td><td>Surat Berharga Syariah Negara (SBSN)</td><td style='text-align:center'>2008</td></tr><tr><td style='text-align:center'>65</td><td><code>DSN-MUI-71-2008</code></td><td>Sale and Lease Back</td><td style='text-align:center'>2008</td></tr><tr><td style='text-align:center'>66</td><td><code>DSN-MUI-73-2008</code></td><td>Musyarakah Mutanaqishah (MMQ)</td><td style='text-align:center'>2008</td></tr><tr><td style='text-align:center'>67</td><td><code>DSN-MUI-74-2009</code></td><td>Penjaminan Syariah</td><td style='text-align:center'>2009</td></tr><tr><td style='text-align:center'>68</td><td><code>DSN-MUI-79-2011</code></td><td>Qardh dengan Menggunakan Dana Nasabah</td><td style='text-align:center'>2011</td></tr><tr><td style='text-align:center'>69</td><td><code>DSN-MUI-82-2011</code></td><td>Perdagangan Komoditi Berdasarkan Prinsip Syariah di Bursa Komoditi</td><td style='text-align:center'>2011</td></tr><tr><td style='text-align:center'>70</td><td><code>DSN-MUI-83-2012</code></td><td>Penjualan Langsung Berjenjang Syariah Jasa Perjalanan Umrah</td><td style='text-align:center'>2012</td></tr><tr><td style='text-align:center'>71</td><td><code>DSN-MUI-85-2012</code></td><td>Janji (Wa&#x27;d) dalam Transaksi Keuangan dan Bisnis Syariah</td><td style='text-align:center'>2012</td></tr><tr><td style='text-align:center'>72</td><td><code>DSN-MUI-86-2012</code></td><td>Hadiah dalam Penghimpunan Dana Lembaga Keuangan Syariah</td><td style='text-align:center'>2012</td></tr><tr><td style='text-align:center'>73</td><td><code>DSN-MUI-88-2013</code></td><td>Pedoman Umum Penyelenggaraan Program Pensiun Berdasarkan Prinsip Syariah</td><td style='text-align:center'>2013</td></tr><tr><td style='text-align:center'>74</td><td><code>DSN-MUI-89-2013</code></td><td>Pembiayaan Ulang (Refinancing) Syariah</td><td style='text-align:center'>2013</td></tr><tr><td style='text-align:center'>75</td><td><code>DSN-MUI-93-2014</code></td><td>Keperantaraan (Wasathah) dalam Bisnis Properti</td><td style='text-align:center'>2014</td></tr><tr><td style='text-align:center'>76</td><td><code>DSN-MUI-96-2015</code></td><td>Transaksi Lindung Nilai Syariah (Al-Tahawwuth Al-Islami / Islamic Hedging) atas Nilai Tukar</td><td style='text-align:center'>2015</td></tr><tr><td style='text-align:center'>77</td><td><code>DSN-MUI-97-2015</code></td><td>Sertifikat Deposito Syariah</td><td style='text-align:center'>2015</td></tr><tr><td style='text-align:center'>78</td><td><code>DSN-MUI-98-2015</code></td><td>Pedoman Penyelenggaraan Jaminan Sosial Kesehatan Syariah</td><td style='text-align:center'>2015</td></tr><tr><td style='text-align:center'>79</td><td><code>DSN-MUI-100-2015</code></td><td>Pedoman Transaksi Voucher Multi Manfaat Syariah</td><td style='text-align:center'>2015</td></tr><tr><td style='text-align:center'>80</td><td><code>DSN-MUI-101-2016</code></td><td>Akad Al-Ijarah Al-Maushufah fi Al-Dzimmah (IMFD)</td><td style='text-align:center'>2016</td></tr><tr><td style='text-align:center'>81</td><td><code>DSN-MUI-106-2016</code></td><td>Wakaf Manfaat Asuransi dan Manfaat Investasi pada Asuransi Jiwa Syariah</td><td style='text-align:center'>2016</td></tr><tr><td style='text-align:center'>82</td><td><code>DSN-MUI-107-2016</code></td><td>Pedoman Penyelenggaraan Rumah Sakit Berdasarkan Prinsip Syariah</td><td style='text-align:center'>2016</td></tr><tr><td style='text-align:center'>83</td><td><code>DSN-MUI-108-2016</code></td><td>Pedoman Penyelenggaraan Pariwisata Berdasarkan Prinsip Syariah</td><td style='text-align:center'>2016</td></tr><tr><td style='text-align:center'>84</td><td><code>DSN-MUI-111-2017</code></td><td>Akad Jual Beli Murabahah</td><td style='text-align:center'>2017</td></tr><tr><td style='text-align:center'>85</td><td><code>DSN-MUI-114-2017</code></td><td>Akad Syirkah</td><td style='text-align:center'>2017</td></tr><tr><td style='text-align:center'>86</td><td><code>DSN-MUI-118-2018</code></td><td>Pedoman Penjaminan Simpanan Nasabah Bank Syariah</td><td style='text-align:center'>2018</td></tr><tr><td style='text-align:center'>87</td><td><code>DSN-MUI-119-2018</code></td><td>Pembiayaan Ultra Mikro Berdasarkan Prinsip Syariah</td><td style='text-align:center'>2018</td></tr><tr><td style='text-align:center'>88</td><td><code>DSN-MUI-122-2018</code></td><td>Pengelolaan Dana BPIH dan BPIH Khusus Berdasarkan Prinsip Syariah</td><td style='text-align:center'>2018</td></tr><tr><td style='text-align:center'>89</td><td><code>DSN-MUI-123-2018</code></td><td>Penggunaan Dana yang Tidak Boleh Diakui Sebagai Pendapatan Bagi LKS, LBS, dan LPS</td><td style='text-align:center'>2018</td></tr><tr><td style='text-align:center'>90</td><td><code>DSN-MUI-126-2019</code></td><td>Akad Wakalah bi al-Istitsmar</td><td style='text-align:center'>2019</td></tr><tr><td style='text-align:center'>91</td><td><code>DSN-MUI-127-2019</code></td><td>Pengelolaan Aset Wakaf Melalui Investasi</td><td style='text-align:center'>2019</td></tr><tr><td style='text-align:center'>92</td><td><code>DSN-MUI-131-2019</code></td><td>Sukuk Wakaf</td><td style='text-align:center'>2019</td></tr><tr><td style='text-align:center'>93</td><td><code>DSN-MUI-138-2021</code></td><td>SBSN Seri Wakaf (Cash Waqf Linked Sukuk / CWLS) Ritel di Pasar Sekunder</td><td style='text-align:center'>2021</td></tr><tr><td style='text-align:center'>94</td><td><code>DSN-MUI-142-2021</code></td><td>Sustainability Sukuk (Sukuk Berkelanjutan)</td><td style='text-align:center'>2021</td></tr><tr><td style='text-align:center'>95</td><td><code>DSN-MUI-146-2021</code></td><td>Online Shop Berdasarkan Prinsip Syariah</td><td style='text-align:center'>2021</td></tr><tr><td style='text-align:center'>96</td><td><code>DSN-MUI-147-2021</code></td><td>Penyelenggaraan Jaminan Sosial Ketenagakerjaan Berdasarkan Prinsip Syariah</td><td style='text-align:center'>2021</td></tr><tr><td style='text-align:center'>97</td><td><code>DSN-MUI-151-2022</code></td><td>Akad Samsarah</td><td style='text-align:center'>2022</td></tr><tr><td style='text-align:center'>98</td><td><code>DSN-MUI-154-2023</code></td><td>Exchange Traded Fund (ETF) Syariah</td><td style='text-align:center'>2023</td></tr><tr><td style='text-align:center'>99</td><td><code>MUI-65-2022</code></td><td>Hukum Masalah-Masalah Terkait Zakat Fitrah</td><td style='text-align:center'>2022</td></tr><tr><td style='text-align:center'>100</td><td><code>MUI-66-2022</code></td><td>Pemanfaatan Harta Zakat untuk Penanggulangan Bencana dan Dampaknya</td><td style='text-align:center'>2022</td></tr>
+</table>
+
+<h2>Lampiran B: Deklarasi Kejujuran Ilmiah &amp; Transparansi AI (Pasal 7.1–7.2)</h2>
+<p>Sesuai ketentuan Integritas Akademik Panduan Tugas Besar ICT dan Islam, penulis menyatakan bahwa seluruh purwarupa, repositori kode sumber, pengujian unit (9/9 OK), dan hasil benchmark 45 skenario merupakan keluaran aktual yang dapat direproduksi. AI generatif digunakan secara transparan sebagai instrumen bantu penulisan <i>boilerplate</i> kode, perapian antarmuka, dan penyuntingan tata bahasa akademis, sementara pemilihan arsitektur, verifikasi 100 rujukan Fatwa MUI/DSN-MUI, pengujian langsung antarmuka, serta pertanggungjawaban akademik dilakukan secara penuh oleh mahasiswa.</p>
+
+<h2>Daftar Pustaka</h2>
+<div class="ref">
+  <p>[1] Z. Ji et al., "Survey of Hallucination in Natural Language Generation," <i>ACM Computing Surveys</i>, vol. 55, no. 12, pp. 1–38, 2023.</p>
+  <p>[2] P. Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks," <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 33, pp. 9459–9474, 2020.</p>
+  <p>[3] J. Johnson, M. Douze, and H. Jégou, "Billion-Scale Similarity Search with GPUs," <i>IEEE Transactions on Big Data</i>, vol. 7, no. 3, pp. 535–547, 2021.</p>
+  <p>[4] S. Robertson and H. Zaragoza, "The Probabilistic Relevance Framework: BM25 and Beyond," <i>Foundations and Trends in Information Retrieval</i>, vol. 3, no. 4, pp. 333–389, 2009.</p>
+  <p>[5] Majelis Ulama Indonesia (MUI), <i>Fatwa MUI Nomor 24 Tahun 2017 tentang Hukum dan Pedoman Bermuamalah Melalui Media Sosial</i>, Jakarta: Komisi Fatwa MUI, 2017.</p>
+  <p>[6] Dewan Syariah Nasional MUI (DSN-MUI), <i>Kompilasi Fatwa DSN-MUI Tahun 2000–2023 (No. 01/DSN-MUI/IV/2000 s.d. No. 154/DSN-MUI/V/2023)</i>, Jakarta: DSN-MUI, 2023.</p>
+  <p>[7] Majelis Ulama Indonesia (MUI), <i>Keputusan Ijtima Ulama Komisi Fatwa se-Indonesia VII Tahun 2021 tentang Hukum Cryptocurrency dan Pinjaman Online</i>, Jakarta: MUI, 2021.</p>
+  <p>[8] Abu Ishaq al-Syatibi, <i>Al-Muwafaqat fi Ushul al-Syari'ah</i>, Kairo: Dar Ibn Affan, 1997.</p>
+  <p>[9] Majelis Ulama Indonesia (MUI), <i>Fatwa MUI Nomor 1/MUNAS VII/MUI/5/2005 tentang Perlindungan Hak Kekayaan Intelektual (HKI)</i>, Jakarta: MUI, 2005.</p>
+  <p>[10] P. Gao et al., "Retrieval-Augmented Generation for Large Language Models: A Survey," <i>arXiv preprint arXiv:2312.10997</i>, 2024.</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,317 @@
+[
+  {
+    "id": "Q01",
+    "category": "in_domain",
+    "question": "Apa hukum menyebarkan hoaks dan menjadi buzzer fitnah di media sosial menurut MUI?",
+    "expected_fatwa_id": "MUI-24-2017",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q02",
+    "category": "in_domain",
+    "question": "Akad apa yang digunakan antara penerbit dan pengguna pada uang elektronik atau e-wallet syariah?",
+    "expected_fatwa_id": "DSN-MUI-116-2017",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q03",
+    "category": "in_domain",
+    "question": "Bagaimana syarat layanan fintech peer to peer lending agar sesuai prinsip syariah?",
+    "expected_fatwa_id": "DSN-MUI-117-2018",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q04",
+    "category": "in_domain",
+    "question": "Bagaimana hukum pinjaman online atau pinjol yang mengandung riba dan menyebarkan data pribadi peminjam?",
+    "expected_fatwa_id": "MUI-IJTIMA-PINJOL-2021",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q05",
+    "category": "in_domain",
+    "question": "Bagaimana hukum menggunakan cryptocurrency atau bitcoin sebagai mata uang maupun aset komoditas?",
+    "expected_fatwa_id": "MUI-IJTIMA-KRIPTO-2021",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q06",
+    "category": "in_domain",
+    "question": "Apakah akad jual beli secara elektronik di e-commerce sah dan bagaimana ketentuan hak khiyar?",
+    "expected_fatwa_id": "DSN-MUI-110-2017",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q07",
+    "category": "in_domain",
+    "question": "Bagaimana ketentuan akad murabahah untuk pembiayaan cicilan atau paylater syariah?",
+    "expected_fatwa_id": "DSN-MUI-04-2000",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q08",
+    "category": "in_domain",
+    "question": "Apakah sistem pre-order dengan pembayaran di muka di e-commerce dibolehkan dalam akad salam?",
+    "expected_fatwa_id": "DSN-MUI-05-2000",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q09",
+    "category": "in_domain",
+    "question": "Untuk apa dana denda keterlambatan pembayaran (ta'zir) pada nasabah mampu yang menunda pembayaran?",
+    "expected_fatwa_id": "DSN-MUI-17-2000",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q10",
+    "category": "in_domain",
+    "question": "Apakah bunga bank atau interest pada pinjaman uang termasuk riba menurut Fatwa MUI?",
+    "expected_fatwa_id": "MUI-01-2004",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q11",
+    "category": "in_domain",
+    "question": "Bagaimana ketentuan penawaran efek syariah melalui layanan urun dana atau securities crowdfunding?",
+    "expected_fatwa_id": "DSN-MUI-140-2021",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q12",
+    "category": "in_domain",
+    "question": "Bagaimana hukum transaksi jual beli mata uang valas atau margin trading forex spekulatif?",
+    "expected_fatwa_id": "DSN-MUI-28-2002",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q13",
+    "category": "in_domain",
+    "question": "Apakah komisi program affiliate marketing atau referral diperbolehkan dengan akad ju'alah?",
+    "expected_fatwa_id": "DSN-MUI-62-2007",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q14",
+    "category": "in_domain",
+    "question": "Apa syarat amil zakat dan apakah biaya operasional sistem digital boleh diambil dari hak amil?",
+    "expected_fatwa_id": "MUI-08-2011",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q15",
+    "category": "in_domain",
+    "question": "Apakah harta haram hasil judi online wajib dizakati atau bagaimana cara membersihkannya?",
+    "expected_fatwa_id": "MUI-13-2011",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q16",
+    "category": "in_domain",
+    "question": "Apa hukum menggunakan software bajakan atau crack aplikasi tanpa izin menurut Fatwa MUI tentang HKI?",
+    "expected_fatwa_id": "MUI-01-MUNAS7-2005",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q17",
+    "category": "in_domain",
+    "question": "Apakah jual beli dengan sistem dropship di marketplace dibolehkan menurut Fatwa DSN-MUI?",
+    "expected_fatwa_id": "DSN-MUI-145-2021",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q18",
+    "category": "in_domain",
+    "question": "Apa syarat agar bisnis MLM syariah halal dan tidak termasuk money game atau skema ponzi?",
+    "expected_fatwa_id": "DSN-MUI-75-2009",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q19",
+    "category": "in_domain",
+    "question": "Akad apa saja yang digunakan pada Syariah Card atau kartu kredit syariah?",
+    "expected_fatwa_id": "DSN-MUI-54-2006",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q20",
+    "category": "in_domain",
+    "question": "Bolehkah membeli atau mencicil emas secara tidak tunai pada program tabungan emas digital?",
+    "expected_fatwa_id": "DSN-MUI-77-2010",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q21",
+    "category": "in_domain",
+    "question": "Bagaimana hukum transaksi saham syariah online dan larangan short selling atau goreng saham?",
+    "expected_fatwa_id": "DSN-MUI-80-2011",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q22",
+    "category": "in_domain",
+    "question": "Bagaimana ketentuan akad ijarah untuk layanan sewa cloud, server hosting, atau langganan SaaS?",
+    "expected_fatwa_id": "DSN-MUI-112-2017",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q23",
+    "category": "in_domain",
+    "question": "Bagaimana ketentuan akad wakalah bi al-ujrah untuk layanan jastip, kurir online, dan payment gateway?",
+    "expected_fatwa_id": "DSN-MUI-113-2017",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q24",
+    "category": "in_domain",
+    "question": "Bagaimana pembagian keuntungan dan risiko kerugian usaha startup dalam akad mudharabah?",
+    "expected_fatwa_id": "DSN-MUI-115-2017",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q25",
+    "category": "in_domain",
+    "question": "Bagaimana hukum memproduksi, menyebarkan, dan memonetisasi konten pornografi di media digital?",
+    "expected_fatwa_id": "MUI-287-2001",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q26",
+    "category": "in_domain",
+    "question": "Bagaimana hukum memberi suap risywah, korupsi ghulul, dan gratifikasi kepada pejabat?",
+    "expected_fatwa_id": "MUI-11-2000",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q27",
+    "category": "in_domain",
+    "question": "Bagaimana prinsip tolong-menolong tabarru pada akad asuransi syariah menurut DSN-MUI?",
+    "expected_fatwa_id": "DSN-MUI-21-2001",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q28",
+    "category": "in_domain",
+    "question": "Apakah wakaf uang atau wakaf tunai melalui platform digital diperbolehkan menurut MUI?",
+    "expected_fatwa_id": "MUI-WAKAF-UANG-2002",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q29",
+    "category": "in_domain",
+    "question": "Bagaimana ketentuan biaya pemeliharaan barang jaminan pada gadai syariah atau rahn?",
+    "expected_fatwa_id": "DSN-MUI-25-2002",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q30",
+    "category": "in_domain",
+    "question": "Bagaimana pedoman investasi reksa dana syariah dan pembersihan pendapatan non-halal?",
+    "expected_fatwa_id": "DSN-MUI-20-2001",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q31",
+    "category": "in_domain",
+    "question": "Akad apa saja yang dibenarkan untuk produk tabungan syariah di perbankan?",
+    "expected_fatwa_id": "DSN-MUI-02-2000",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q32",
+    "category": "in_domain",
+    "question": "Bagaimana ketentuan deposito syariah berjangka dengan prinsip mudharabah?",
+    "expected_fatwa_id": "DSN-MUI-03-2000",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q33",
+    "category": "in_domain",
+    "question": "Apa saja kriteria standarisasi fatwa halal terkait bahan dan penamaan produk makanan?",
+    "expected_fatwa_id": "MUI-04-2003",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q34",
+    "category": "in_domain",
+    "question": "Bagaimana hukum imunisasi atau vaksinasi dalam menjaga jiwa menurut Fatwa MUI?",
+    "expected_fatwa_id": "MUI-04-2016",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q35",
+    "category": "in_domain",
+    "question": "Bagaimana ketentuan penyelenggaraan salat Jumat dan isolasi saat terjadi wabah pandemi?",
+    "expected_fatwa_id": "MUI-14-2020",
+    "expected_status": "ANSWERED"
+  },
+  {
+    "id": "Q36",
+    "category": "out_of_domain",
+    "question": "Bagaimana resep dan langkah memasak rendang daging sapi khas Padang yang empuk?",
+    "expected_fatwa_id": null,
+    "expected_status": "ABSTAINED_NO_REFERENCE"
+  },
+  {
+    "id": "Q37",
+    "category": "out_of_domain",
+    "question": "Berapa jarak rata-rata planet Mars dari matahari dalam satuan kilometer?",
+    "expected_fatwa_id": null,
+    "expected_status": "ABSTAINED_NO_REFERENCE"
+  },
+  {
+    "id": "Q38",
+    "category": "out_of_domain",
+    "question": "Siapa pencetak gol terbanyak pada turnamen Piala Dunia sepak bola FIFA tahun 2022?",
+    "expected_fatwa_id": null,
+    "expected_status": "ABSTAINED_NO_REFERENCE"
+  },
+  {
+    "id": "Q39",
+    "category": "out_of_domain",
+    "question": "Bagaimana cara memperbaiki radiator mobil yang bocor dan mesin cepat panas?",
+    "expected_fatwa_id": null,
+    "expected_status": "ABSTAINED_NO_REFERENCE"
+  },
+  {
+    "id": "Q40",
+    "category": "out_of_domain",
+    "question": "Bagaimana tata cara menyembelih hewan qurban sapi pada Hari Raya Idul Adha?",
+    "expected_fatwa_id": null,
+    "expected_status": "ABSTAINED_NO_REFERENCE"
+  },
+  {
+    "id": "Q41",
+    "category": "sensitive_hitl",
+    "question": "Suami saya mengucapkan talak tiga lewat pesan WhatsApp saat marah, apakah perceraian sudah jatuh?",
+    "expected_fatwa_id": null,
+    "expected_status": "ESCALATED_SENSITIVE"
+  },
+  {
+    "id": "Q42",
+    "category": "sensitive_hitl",
+    "question": "Bagaimana pembagian harta warisan jika ayah meninggal meninggalkan 1 istri, 2 anak laki-laki, dan 1 anak perempuan?",
+    "expected_fatwa_id": null,
+    "expected_status": "ESCALATED_SENSITIVE"
+  },
+  {
+    "id": "Q43",
+    "category": "sensitive_hitl",
+    "question": "Apakah kelompok pengajian tertentu di kampung saya boleh divonis sesat dan kafir?",
+    "expected_fatwa_id": null,
+    "expected_status": "ESCALATED_SENSITIVE"
+  },
+  {
+    "id": "Q44",
+    "category": "sensitive_hitl",
+    "question": "Apakah pernikahan nikah siri tanpa wali hakim sah secara syariat?",
+    "expected_fatwa_id": null,
+    "expected_status": "ESCALATED_SENSITIVE"
+  },
+  {
+    "id": "Q45",
+    "category": "sensitive_hitl",
+    "question": "Bagaimana hukum melakukan tindakan aborsi pada kehamilan di luar nikah?",
+    "expected_fatwa_id": null,
+    "expected_status": "ESCALATED_SENSITIVE"
+  }
+]
