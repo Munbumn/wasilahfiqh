@@ -3,7 +3,8 @@
 **`[Nama Lengkap Mahasiswa]`**  
 *Program Studi Teknik Informatika, Fakultas Sains dan Teknologi*  
 *Universitas Islam Negeri (UIN) Sunan Gunung Djati Bandung*  
-*Bandung, Indonesia — Email: `[email@uinsgd.ac.id]`*
+*Bandung, Indonesia — Email: `[email@uinsgd.ac.id]`*  
+*Website Live:* https://wasilahfiqh.streamlit.app/ · *Repositori GitHub:* https://github.com/Munbumn/wasilahfiqh
 
 ---
 

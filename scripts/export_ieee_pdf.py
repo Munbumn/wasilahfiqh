@@ -379,7 +379,7 @@ def export_ieee_two_column_pdf() -> int:
       <h1>WasilahFiqh: Perancangan Asisten AI Fikih Terbimbing Berbasis Model Fatwa Hibrida (FAISS–BM25 RAG), Guardrail Maqashid Syariah, dan Human-in-the-Loop Terproteksi Peran</h1>
       <p><b>[Nama Lengkap Mahasiswa]</b> — NIM: [Isi NIM]<br/>
       Program Studi Teknik Informatika, Fakultas Sains dan Teknologi · Universitas Islam Negeri (UIN) Sunan Gunung Djati Bandung<br/>
-      <i>Mata Kuliah: ICT dan Islam · Topik A · Tahun Akademik 2026/2027</i></p>
+      <i>Web Live: https://wasilahfiqh.streamlit.app/ · GitHub: https://github.com/Munbumn/wasilahfiqh</i></p>
     </body></html>"""
     header_story = pymupdf.Story(html=header_html)
 

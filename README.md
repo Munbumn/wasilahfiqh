@@ -6,7 +6,8 @@
 
 **Proyek Tugas Besar Mata Kuliah ICT dan Islam — Program Studi Teknik Informatika**  
 **Fakultas Sains dan Teknologi — UIN Sunan Gunung Djati Bandung (Topik A)**  
-**Repositori GitHub:** https://github.com/Munbumn/wasilahfiqh
+**🌐 Website Live (Deployed):** https://wasilahfiqh.streamlit.app/  
+**📦 Repositori GitHub:** https://github.com/Munbumn/wasilahfiqh
 
 **WasilahFiqh** adalah purwarupa asisten penelusuran fatwa berbasis *Retrieval-Augmented Generation* (RAG) yang memosisikan kecerdasan buatan secara proporsional sebagai **instrumen bantu penelusuran (*wasilah*)**, bukan mufti independen. Sistem ini memitigasi halusinasi teks keagamaan melalui indeks vektor hibrida **FAISS (`IndexFlatIP`) + BM25** atas **100 Fatwa Resmi MUI & DSN-MUI** (plus 2 salinan PDF resmi verbatim DSN-MUI), **Guardrail Maqashid Syariah** eksplisit dalam kode (*Hifz al-Din* & *Hifz al-Aql*), **Source Citation Tracking** (*Digital Tabayyun*), serta **Human-in-the-Loop (HITL)** terproteksi *Role-Based Access Control* khusus Ustadz.
 
