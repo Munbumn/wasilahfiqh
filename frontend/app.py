@@ -889,8 +889,16 @@ inject_theme_css(st.session_state["dark_mode"])
 
 
 @st.cache_resource
-def get_local_service() -> WasilahFiqhService:
-    return WasilahFiqhService()
+def get_local_service(_cache_version: str = "v2_persistent_multiuser") -> WasilahFiqhService:
+    """Inisialisasi layanan lokal dengan versioned cache agar update modul backend langsung aktif di Streamlit Cloud."""
+    import importlib
+    import backend.hitl_db as hitl_mod
+    import backend.rag_service as rag_mod
+
+    if not hasattr(hitl_mod.HITLDatabase, "list_chat_sessions"):
+        importlib.reload(hitl_mod)
+        importlib.reload(rag_mod)
+    return rag_mod.WasilahFiqhService(hitl_db=hitl_mod.HITLDatabase())
 
 
 def check_api_alive(api_url: str) -> bool:
