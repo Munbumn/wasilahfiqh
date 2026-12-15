@@ -1,9 +1,8 @@
 # WasilahFiqh: Perancangan Asisten AI Fikih Terbimbing Berbasis Model Fatwa Hibrida (FAISS–BM25 RAG), Guardrail Maqashid Syariah, dan Human-in-the-Loop Terproteksi Peran
 
-**`[Nama Lengkap Mahasiswa]`**  
+**Mochamad Fahmi Rizieq** (`1237050074`) · **Fauzan Ramdhani** (`1237050045`) · **Fatma Robbaniyah** (`1237050030`)  
 *Program Studi Teknik Informatika, Fakultas Sains dan Teknologi*  
 *Universitas Islam Negeri (UIN) Sunan Gunung Djati Bandung*  
-*Bandung, Indonesia — Email: `[email@uinsgd.ac.id]`*  
 *Website Live:* https://wasilahfiqh.streamlit.app/ · *Repositori GitHub:* https://github.com/Munbumn/wasilahfiqh
 
 ---

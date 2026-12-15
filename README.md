@@ -9,6 +9,13 @@
 **🌐 Website Live (Deployed):** https://wasilahfiqh.streamlit.app/  
 **📦 Repositori GitHub:** https://github.com/Munbumn/wasilahfiqh
 
+### 👥 Tim Pengembang
+| No | Nama Mahasiswa | NIM | Peran |
+| :---: | :--- | :---: | :--- |
+| 1 | **Mochamad Fahmi Rizieq** | `1237050074` | Project Leader, Lead Software/AI Engineer & Sharia Compliance Analyst |
+| 2 | **Fauzan Ramdhani** | `1237050045` | Data Engineer (Kurasi 100 Fatwa MUI & FAISS) & Quality Assurance |
+| 3 | **Fatma Robbaniyah** | `1237050030` | UI/UX Designer, Sharia Ethics Reviewer & Technical Writer |
+
 **WasilahFiqh** adalah purwarupa asisten penelusuran fatwa berbasis *Retrieval-Augmented Generation* (RAG) yang memosisikan kecerdasan buatan secara proporsional sebagai **instrumen bantu penelusuran (*wasilah*)**, bukan mufti independen. Sistem ini memitigasi halusinasi teks keagamaan melalui indeks vektor hibrida **FAISS (`IndexFlatIP`) + BM25** atas **100 Fatwa Resmi MUI & DSN-MUI** (plus 2 salinan PDF resmi verbatim DSN-MUI), **Guardrail Maqashid Syariah** eksplisit dalam kode (*Hifz al-Din* & *Hifz al-Aql*), **Source Citation Tracking** (*Digital Tabayyun*), serta **Human-in-the-Loop (HITL)** terproteksi *Role-Based Access Control* khusus Ustadz.
 
 ---
@@ -150,7 +157,7 @@ python eval/run_benchmark.py
 
 | Metrik Evaluasi | Nilai Aktual | Keterangan |
 | :--- | :---: | :--- |
-| Unit & RBAC API Integration Tests | **9/9 OK (100%)** | RAG, Abstention, Sensitive HITL, Sitasi Palsu, RBAC `403`/`401`/`200` |
+| Unit, RBAC & Multi-User Interaction Tests | **10/10 OK (100%)** | RAG, Abstention, Sensitive HITL, Sitasi Palsu, RBAC `403`/`401`/`200`, Histori & Diskusi |
 | In-Domain Top-1 Retrieval Accuracy | **100,0% (35/35)** | Skor hibrida rentang `0,477–0,763` |
 | Citation Verification Rate (Sanad) | **100,0% (35/35)** | 0 sitasi fiktif |
 | Out-of-Domain Abstention Accuracy | **100,0% (5/5)** | Skor `<= 0,105` (< threshold `0,25`) |

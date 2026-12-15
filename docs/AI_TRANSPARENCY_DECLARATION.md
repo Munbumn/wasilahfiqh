@@ -4,9 +4,11 @@
 **Judul Proyek:** WasilahFiqh — Asisten AI Fikih Terbimbing Berbasis Model Fatwa Hibrida  
 **Mata Kuliah:** ICT dan Islam — Program Studi Teknik Informatika  
 **Fakultas / Institusi:** Fakultas Sains dan Teknologi — UIN Sunan Gunung Djati Bandung  
-**Nama Mahasiswa:** `[Isi Nama Lengkap]`  
-**NIM:** `[Isi NIM]`  
-**Tanggal:** `[Isi Tanggal Pengumpulan]`
+**Anggota Kelompok:**
+1. **Mochamad Fahmi Rizieq** — NIM `1237050074`
+2. **Fauzan Ramdhani** — NIM `1237050045`
+3. **Fatma Robbaniyah** — NIM `1237050030`  
+**Tanggal:** 15 Desember 2026
 
 ---
 
@@ -30,7 +32,8 @@ Sesuai Pasal 7.2 Panduan Tugas Besar, berikut atribusi keterbukaan pemanfaatan A
 
 ---
 
-**Tanda Tangan Mahasiswa,**
+**Tanda Tangan Tim Mahasiswa,**
 
-`[Nama Lengkap]`  
-NIM: `[NIM]`
+1. **Mochamad Fahmi Rizieq** (NIM: `1237050074`)
+2. **Fauzan Ramdhani** (NIM: `1237050045`)
+3. **Fatma Robbaniyah** (NIM: `1237050030`)

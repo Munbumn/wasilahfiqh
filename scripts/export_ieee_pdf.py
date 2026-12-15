@@ -275,7 +275,7 @@ def _build_ieee_html() -> str:
   <tr><td>Out-of-Domain Abstention Accuracy</td><td style="text-align:center"><b>100,0%</b> (5/5)</td><td style="text-align:center">&gt;= 95%</td><td>Keberhasilan menolak mengarang (<i>Hifz al-Aql</i>)</td></tr>
   <tr><td>Sensitive HITL Escalation Recall</td><td style="text-align:center"><b>100,0%</b> (5/5)</td><td style="text-align:center">100%</td><td>Pengalihan wajib isu sensitif ke Ustadz (<i>Hifz al-Din</i>)</td></tr>
   <tr><td>Overall Benchmark Pass Rate</td><td style="text-align:center"><b>100,0%</b> (45/45)</td><td style="text-align:center">&gt;= 95%</td><td>Keandalan gabungan seluruh dimensi uji</td></tr>
-  <tr><td>Unit, PDF, &amp; RBAC API Integration Tests</td><td style="text-align:center"><b>9/9 OK (100%)</b></td><td style="text-align:center">100%</td><td>Nol runtime error, proteksi <code>403/401/200</code> &amp; anti-spoofing</td></tr>
+  <tr><td>Unit, PDF, Interaksi &amp; RBAC API Tests</td><td style="text-align:center"><b>10/10 OK (100%)</b></td><td style="text-align:center">100%</td><td>Nol runtime error, proteksi <code>403/401/200</code> &amp; histori persisten</td></tr>
   <tr><td>Rata-rata Latensi / P95 Latensi</td><td style="text-align:center"><b>{mean_lat:.2f} ms / {p95_lat:.2f} ms</b></td><td style="text-align:center">&lt; 500 ms</td><td>Respons instan pada 198 chunks (17.860 dimensi)</td></tr>
 </table>
 
@@ -299,7 +299,7 @@ def _build_ieee_html() -> str:
 <h3>D. Hasil Pengujian Unit, Ekstraksi PDF, dan Keamanan RBAC API</h3>
 <p>Selain pengujian 45 skenario retrieval, keandalan rekayasa perangkat lunak diverifikasi secara otomatis melalui 9 kasus uji unit dan integrasi ASGI pada <code>tests/test_wasilahfiqh.py</code> sebagaimana dirinci pada Tabel V.</p>
 
-<div class="caption">TABEL V. HASIL PENGUJIAN UNIT &amp; INTEGRASI REST API (9/9 PASS)</div>
+<div class="caption">TABEL V. HASIL PENGUJIAN UNIT, INTERAKSI &amp; INTEGRASI REST API (10/10 PASS)</div>
 <table>
   <tr><th>Kasus Uji</th><th>Fokus Verifikasi</th><th>Hasil</th></tr>
   <tr><td><code>in_domain_retrieval</code></td><td>Ketepatan Top-1 Fatwa MUI 24/2017 &amp; penafian Wasilah</td><td><b>OK</b></td></tr>
@@ -311,6 +311,7 @@ def _build_ieee_html() -> str:
   <tr><td><code>transparency_queries</code></td><td>Tanya langsung daftar korpus &amp; statistik audit etika</td><td><b>OK</b></td></tr>
   <tr><td><code>rest_api_openapi</code></td><td>Endpoint <code>/health</code>, <code>/openapi.json</code>, <code>/docs</code>, <code>/ask</code></td><td><b>OK</b></td></tr>
   <tr><td><code>ustadz_rbac_spoof</code></td><td>Proteksi <code>403/401/200</code> &amp; kunci <code>reviewer_name=Admin</code></td><td><b>OK</b></td></tr>
+  <tr><td><code>persistent_chat_hitl</code></td><td>Histori chat SQLite, diskusi lintas pengguna &amp; sinkronisasi balasan Ustadz</td><td><b>OK</b></td></tr>
 </table>
 
 <h2>V. Analisis Reflektif Etika Islam</h2>
@@ -373,11 +374,11 @@ def export_ieee_two_column_pdf() -> int:
     header_html = """<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"/>
     <style>
       body { font-family: "Times New Roman", Times, serif; color: #111111; margin: 0; text-align: center; }
-      h1 { font-size: 16.5pt; font-weight: bold; line-height: 1.22; margin: 0 0 7pt 0; }
-      p { font-size: 9.8pt; line-height: 1.38; margin: 0; color: #222222; }
+      h1 { font-size: 16pt; font-weight: bold; line-height: 1.22; margin: 0 0 6pt 0; }
+      p { font-size: 9.4pt; line-height: 1.36; margin: 0; color: #222222; }
     </style></head><body>
       <h1>WasilahFiqh: Perancangan Asisten AI Fikih Terbimbing Berbasis Model Fatwa Hibrida (FAISS–BM25 RAG), Guardrail Maqashid Syariah, dan Human-in-the-Loop Terproteksi Peran</h1>
-      <p><b>[Nama Lengkap Mahasiswa]</b> — NIM: [Isi NIM]<br/>
+      <p><b>Mochamad Fahmi Rizieq</b> (1237050074) · <b>Fauzan Ramdhani</b> (1237050045) · <b>Fatma Robbaniyah</b> (1237050030)<br/>
       Program Studi Teknik Informatika, Fakultas Sains dan Teknologi · Universitas Islam Negeri (UIN) Sunan Gunung Djati Bandung<br/>
       <i>Web Live: https://wasilahfiqh.streamlit.app/ · GitHub: https://github.com/Munbumn/wasilahfiqh</i></p>
     </body></html>"""
@@ -466,7 +467,8 @@ def export_proposal_pdf() -> int:
     <h1>WasilahFiqh: Asisten AI Fikih Terbimbing Berbasis Model Fatwa Hibrida</h1>
     <div style="font-size:9pt;color:#43494e;">
       Mata Kuliah: ICT dan Islam · Topik A · Program Studi Teknik Informatika · UIN Sunan Gunung Djati Bandung<br/>
-      Pelaksana: <b>[Isi Nama Lengkap]</b> — NIM: <b>[Isi NIM]</b> · Tahun Akademik 2026/2027
+      Tim Pelaksana: <b>Mochamad Fahmi Rizieq</b> (1237050074), <b>Fauzan Ramdhani</b> (1237050045), <b>Fatma Robbaniyah</b> (1237050030)<br/>
+      Tahun Akademik 2026/2027 · Web Live: https://wasilahfiqh.streamlit.app/ · GitHub: https://github.com/Munbumn/wasilahfiqh
     </div>
   </div>
 

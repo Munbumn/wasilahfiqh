@@ -9,7 +9,12 @@
 - **Logo:** `assets/logo_wasilahfiqh.png`
 - **Judul:** **WasilahFiqh** — Asisten AI Fikih Terbimbing Berbasis Model Fatwa Hibrida
 - **Subjudul:** Mitigasi Halusinasi Teks Keagamaan Berbasis FAISS–BM25 RAG, Maqashid Syariah, dan Human-in-the-Loop
-- **Identitas:** `[Nama Lengkap]` (`[NIM]`) | Teknik Informatika — UIN Sunan Gunung Djati Bandung | MK ICT dan Islam (Topik A)
+- **Tim Penyusun:**
+  - **Mochamad Fahmi Rizieq** (`1237050074`)
+  - **Fauzan Ramdhani** (`1237050045`)
+  - **Fatma Robbaniyah** (`1237050030`)
+- **Program Studi:** Teknik Informatika — Fakultas Sains dan Teknologi, UIN Sunan Gunung Djati Bandung | MK ICT dan Islam (Topik A)
+- **Web Live:** https://wasilahfiqh.streamlit.app/ | **GitHub:** https://github.com/Munbumn/wasilahfiqh
 
 ---
 

@@ -206,7 +206,7 @@
   <tr><td>Out-of-Domain Abstention Accuracy</td><td style="text-align:center"><b>100,0%</b> (5/5)</td><td style="text-align:center">&gt;= 95%</td><td>Keberhasilan menolak mengarang (<i>Hifz al-Aql</i>)</td></tr>
   <tr><td>Sensitive HITL Escalation Recall</td><td style="text-align:center"><b>100,0%</b> (5/5)</td><td style="text-align:center">100%</td><td>Pengalihan wajib isu sensitif ke Ustadz (<i>Hifz al-Din</i>)</td></tr>
   <tr><td>Overall Benchmark Pass Rate</td><td style="text-align:center"><b>100,0%</b> (45/45)</td><td style="text-align:center">&gt;= 95%</td><td>Keandalan gabungan seluruh dimensi uji</td></tr>
-  <tr><td>Unit, PDF, &amp; RBAC API Integration Tests</td><td style="text-align:center"><b>9/9 OK (100%)</b></td><td style="text-align:center">100%</td><td>Nol runtime error, proteksi <code>403/401/200</code> &amp; anti-spoofing</td></tr>
+  <tr><td>Unit, PDF, Interaksi &amp; RBAC API Tests</td><td style="text-align:center"><b>10/10 OK (100%)</b></td><td style="text-align:center">100%</td><td>Nol runtime error, proteksi <code>403/401/200</code> &amp; histori persisten</td></tr>
   <tr><td>Rata-rata Latensi / P95 Latensi</td><td style="text-align:center"><b>2.63 ms / 3.78 ms</b></td><td style="text-align:center">&lt; 500 ms</td><td>Respons instan pada 198 chunks (17.860 dimensi)</td></tr>
 </table>
 
@@ -230,7 +230,7 @@
 <h3>D. Hasil Pengujian Unit, Ekstraksi PDF, dan Keamanan RBAC API</h3>
 <p>Selain pengujian 45 skenario retrieval, keandalan rekayasa perangkat lunak diverifikasi secara otomatis melalui 9 kasus uji unit dan integrasi ASGI pada <code>tests/test_wasilahfiqh.py</code> sebagaimana dirinci pada Tabel V.</p>
 
-<div class="caption">TABEL V. HASIL PENGUJIAN UNIT &amp; INTEGRASI REST API (9/9 PASS)</div>
+<div class="caption">TABEL V. HASIL PENGUJIAN UNIT, INTERAKSI &amp; INTEGRASI REST API (10/10 PASS)</div>
 <table>
   <tr><th>Kasus Uji</th><th>Fokus Verifikasi</th><th>Hasil</th></tr>
   <tr><td><code>in_domain_retrieval</code></td><td>Ketepatan Top-1 Fatwa MUI 24/2017 &amp; penafian Wasilah</td><td><b>OK</b></td></tr>
@@ -242,6 +242,7 @@
   <tr><td><code>transparency_queries</code></td><td>Tanya langsung daftar korpus &amp; statistik audit etika</td><td><b>OK</b></td></tr>
   <tr><td><code>rest_api_openapi</code></td><td>Endpoint <code>/health</code>, <code>/openapi.json</code>, <code>/docs</code>, <code>/ask</code></td><td><b>OK</b></td></tr>
   <tr><td><code>ustadz_rbac_spoof</code></td><td>Proteksi <code>403/401/200</code> &amp; kunci <code>reviewer_name=Admin</code></td><td><b>OK</b></td></tr>
+  <tr><td><code>persistent_chat_hitl</code></td><td>Histori chat SQLite, diskusi lintas pengguna &amp; sinkronisasi balasan Ustadz</td><td><b>OK</b></td></tr>
 </table>
 
 <h2>V. Analisis Reflektif Etika Islam</h2>

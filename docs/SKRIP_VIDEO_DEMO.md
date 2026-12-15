@@ -28,7 +28,7 @@
 ### Scene 1 — Pembukaan & Latar Belakang (00:00 – 01:20 | 80 detik)
 - **Visual:** Slide 1–2 (`docs/SLIDE_PRESENTASI.md`) + logo `assets/logo_wasilahfiqh.png`.
 - **Narasi:**
-  > "Assalamu'alaikum warahmatullahi wabarakatuh. Saya `[Nama]`, NIM `[NIM]`, Program Studi Teknik Informatika UIN Sunan Gunung Djati Bandung. Pada video ini saya mempresentasikan tugas besar ICT dan Islam Topik A: **WasilahFiqh — Asisten AI Fikih Terbimbing Berbasis Model Fatwa Hibrida**.  
+  > "Assalamu'alaikum warahmatullahi wabarakatuh. Kami dari kelompok Tugas Besar ICT dan Islam Program Studi Teknik Informatika UIN Sunan Gunung Djati Bandung — terdiri dari **Mochamad Fahmi Rizieq** (1237050074), **Fauzan Ramdhani** (1237050045), dan **Fatma Robbaniyah** (1237050030). Pada video ini kami mempresentasikan proyek Topik A berjudul **WasilahFiqh — Asisten AI Fikih Terbimbing Berbasis Model Fatwa Hibrida**.  
   > Proyek ini menjawab risiko halusinasi teks keagamaan pada LLM umum dengan memosisikan AI secara proporsional sebagai **wasilah** penelusuran atas **100 Fatwa Resmi MUI dan DSN-MUI**, dilengkapi *guardrail* Maqashid Syariah (*Hifz al-Din* & *Hifz al-Aql*), pelacakan sitasi (*Digital Tabayyun*), dan verifikasi ulama (*Human-in-the-Loop*)."
 
 ### Scene 2 — Arsitektur & Kode Etika Syariah (01:20 – 02:50 | 90 detik)

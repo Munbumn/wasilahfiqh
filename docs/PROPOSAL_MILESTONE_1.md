@@ -6,7 +6,10 @@
 **Institusi:** UIN Sunan Gunung Djati Bandung  
 **Tahun Akademik:** 2026/2027  
 **Pilihan Topik:** Topik A — Pembangunan Asisten AI Fikih Terbimbing Berbasis Model Fatwa Hibrida  
-**Pelaksana Proyek:** `[Isi Nama Lengkap & NIM Mahasiswa]`
+**Tim Pelaksana Proyek (3 Mahasiswa):**
+1. **Mochamad Fahmi Rizieq** (`1237050074`) — *Project Leader, Lead Software/AI Engineer & Sharia Compliance Analyst*
+2. **Fauzan Ramdhani** (`1237050045`) — *Data Engineer (Kurasi 100 Fatwa MUI & Indeks FAISS) & Quality Assurance*
+3. **Fatma Robbaniyah** (`1237050030`) — *UI/UX Designer, Sharia Ethics Reviewer & Technical Writer*
 
 ---
 
