@@ -186,7 +186,8 @@
   <tr><td>POST</td><td><code>/api/v1/auth/ustadz/login</code></td><td>Publik</td><td>Autentikasi peran khusus Ustadz dan penerbitan <i>Bearer Token</i>.</td></tr>
   <tr><td>POST</td><td><code>/api/v1/auth/ustadz/logout</code></td><td>Bearer</td><td>Pencabutan token sesi peran Ustadz.</td></tr>
   <tr><td>POST / GET</td><td><code>/api/v1/hitl/escalate</code> &amp; <code>/queue</code></td><td>Publik</td><td>Eskalasi manual <i>tabayyun</i> dan pembacaan daftar antrean HITL.</td></tr>
-  <tr><td>POST</td><td><code>/api/v1/hitl/{id}/review</code></td><td><b>Bearer (Ustadz)</b></td><td>Keputusan <code>APPROVED/CORRECTED/REJECTED</code> (nama verifikator terkunci akun).</td></tr>
+  <tr><td>POST</td><td><code>/api/v1/hitl/{id}/review</code></td><td><b>Bearer (Ustadz)</b></td><td>Keputusan <code>APPROVED/CORRECTED/REJECTED</code> + sinkron ke chat.</td></tr>
+  <tr><td>GET / POST</td><td><code>/api/v1/sessions*</code></td><td>Publik / Bearer</td><td>Histori chat persisten SQLite &amp; komentar diskusi Ustadz/pengguna.</td></tr>
   <tr><td>GET / POST</td><td><code>/api/v1/corpus/*</code> &amp; <code>/audit/*</code></td><td>Publik</td><td>Daftar 100 fatwa, unggah PDF resmi, re-index FAISS, serta statistik/log audit.</td></tr>
 </table>
 

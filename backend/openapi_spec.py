@@ -10,6 +10,7 @@ from backend.schemas import (
     EscalateRequest,
     HITLTicket,
     ReviewRequest,
+    ThreadCommentRequest,
     UstadzLoginRequest,
     UstadzLoginResponse,
 )
@@ -132,8 +133,43 @@ def build_openapi_spec() -> Dict[str, Any]:
                     },
                     "responses": {
                         "200": {"description": "Tiket berhasil diverifikasi"},
+                        "403": {"description": "Akses ditolak — memerlukan Bearer token role Ustadz"},
                         "404": {"description": "Tiket tidak ditemukan"},
                     },
+                }
+            },
+            "/api/v1/sessions": {
+                "get": {
+                    "tags": ["Histori Chat & Interaksi Multi-Pengguna"],
+                    "summary": "Daftar sesi percakapan persisten lintas pengguna di SQLite",
+                    "responses": {"200": {"description": "Daftar sesi percakapan"}},
+                }
+            },
+            "/api/v1/sessions/{session_id}": {
+                "get": {
+                    "tags": ["Histori Chat & Interaksi Multi-Pengguna"],
+                    "summary": "Detail histori pesan, balasan resmi Ustadz, dan komentar diskusi",
+                    "parameters": [
+                        {"name": "session_id", "in": "path", "required": True, "schema": {"type": "string"}}
+                    ],
+                    "responses": {
+                        "200": {"description": "Detail sesi percakapan"},
+                        "404": {"description": "Sesi tidak ditemukan"},
+                    },
+                }
+            },
+            "/api/v1/sessions/{session_id}/comments": {
+                "post": {
+                    "tags": ["Histori Chat & Interaksi Multi-Pengguna"],
+                    "summary": "Tambahkan komentar diskusi pengguna atau balasan Ustadz pada sesi",
+                    "parameters": [
+                        {"name": "session_id", "in": "path", "required": True, "schema": {"type": "string"}}
+                    ],
+                    "requestBody": {
+                        "required": True,
+                        "content": {"application/json": {"schema": ThreadCommentRequest.model_json_schema()}},
+                    },
+                    "responses": {"201": {"description": "Komentar berhasil disimpan"}},
                 }
             },
             "/api/v1/corpus/documents": {

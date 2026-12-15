@@ -1,66 +1,52 @@
-# SKRIP & STORYBOARD VIDEO PRESENTASI DAN DEMONSTRASI PRODUK
+# SKRIP & STORYBOARD VIDEO PRESENTASI DAN DEMONSTRASI PRODUK (POIN 5.3)
 ## WasilahFiqh — Asisten AI Fikih Terbimbing Berbasis Model Fatwa Hibrida
 
-**Durasi Target:** 8–9 Menit *(ketentuan panduan: 7–10 menit)*  
-**Resolusi:** 1920×1080 (Full HD 1080p, 30fps)  
-**Peralatan:** OBS Studio / Loom + Mikrofon Jelas
+**Durasi Target:** 8–9 Menit *(ketentuan panduan 5.3: 7–10 menit)*  
+**Resolusi Video:** **1920×1080 (Full HD 1080p, 30fps)** — wajib set *Base & Output Resolution* OBS Studio ke `1920x1080`!  
+**Slide Presentasi Siap Fullscreen:** [`docs/Slide_Presentasi_WasilahFiqh_16x9.pdf`](Slide_Presentasi_WasilahFiqh_16x9.pdf)  
+**Website Live untuk Demo:** https://wasilahfiqh.streamlit.app/  
+**GitHub Repositori:** https://github.com/Munbumn/wasilahfiqh
 
 ---
 
-## Persiapan Sebelum Rekam
-1. Jalankan REST API (Terminal 1):
-   ```powershell
-   uvicorn backend.api:app --host 127.0.0.1 --port 8000
-   ```
-2. Jalankan UI Streamlit (Terminal 2):
-   ```powershell
-   streamlit run frontend/app.py
-   ```
-3. Siapkan 3 tab browser:
-   - Tab 1: Aplikasi WasilahFiqh (`http://localhost:8501`)
-   - Tab 2: Dokumentasi REST API Swagger (`http://127.0.0.1:8000/docs`)
-   - Tab 3: Repositori GitHub & hasil benchmark (`eval/results/benchmark_summary.md`)
+## Pembagian Pembicara Tim (3 Anggota)
+| Segmen | Waktu | Pembicara | Materi & Layar yang Ditampilkan |
+| :--- | :---: | :--- | :--- |
+| **Bagian 1 — Pembukaan, Latar Belakang & Etika Syariah** | `00:00 – 02:30` (2,5 mnt) | **Fatma Robbaniyah** (`1237050030`) | Slide 1–3 (`Slide_Presentasi_WasilahFiqh_16x9.pdf`) |
+| **Bagian 2 — Arsitektur, Korpus 100 Fatwa & Live Demo Sistem** | `02:30 – 06:30` (4,0 mnt) | **Mochamad Fahmi Rizieq** (`1237050074`) | Slide 4–6 + Live Demo di `https://wasilahfiqh.streamlit.app/` + Swagger `/docs` |
+| **Bagian 3 — Hasil Pengujian 45 Skenario, 10 Unit Tests & Penutup** | `06:30 – 08:45` (2,25 mnt) | **Fauzan Ramdhani** (`1237050045`) | Slide 7–10 + Terminal `unittest` & `run_benchmark.py` + GitHub Repo |
 
 ---
 
-## Alur Adegan (Scene-by-Scene)
+## Skrip Narasi Per Adegan
 
-### Scene 1 — Pembukaan & Latar Belakang (00:00 – 01:20 | 80 detik)
-- **Visual:** Slide 1–2 (`docs/SLIDE_PRESENTASI.md`) + logo `assets/logo_wasilahfiqh.png`.
-- **Narasi:**
-  > "Assalamu'alaikum warahmatullahi wabarakatuh. Kami dari kelompok Tugas Besar ICT dan Islam Program Studi Teknik Informatika UIN Sunan Gunung Djati Bandung — terdiri dari **Mochamad Fahmi Rizieq** (1237050074), **Fauzan Ramdhani** (1237050045), dan **Fatma Robbaniyah** (1237050030). Pada video ini kami mempresentasikan proyek Topik A berjudul **WasilahFiqh — Asisten AI Fikih Terbimbing Berbasis Model Fatwa Hibrida**.  
-  > Proyek ini menjawab risiko halusinasi teks keagamaan pada LLM umum dengan memosisikan AI secara proporsional sebagai **wasilah** penelusuran atas **100 Fatwa Resmi MUI dan DSN-MUI**, dilengkapi *guardrail* Maqashid Syariah (*Hifz al-Din* & *Hifz al-Aql*), pelacakan sitasi (*Digital Tabayyun*), dan verifikasi ulama (*Human-in-the-Loop*)."
+### Bagian 1 — Pembukaan, Latar Belakang & Landasan Syariah (00:00 – 02:30)
+**Pembicara:** **Fatma Robbaniyah** (`1237050030`)  
+**Visual:** Tampilkan **Slide 1, Slide 2, dan Slide 3** dari `Slide_Presentasi_WasilahFiqh_16x9.pdf` secara fullscreen (1080p).
+> "Assalamu'alaikum warahmatullahi wabarakatuh. Kami dari kelompok Tugas Besar mata kuliah ICT dan Islam, Program Studi Teknik Informatika, Fakultas Sains dan Teknologi, UIN Sunan Gunung Djati Bandung — terdiri dari **Mochamad Fahmi Rizieq** (1237050074), **Fauzan Ramdhani** (1237050045), dan saya **Fatma Robbaniyah** (1237050030).  
+> Pada kesempatan ini kami mempresentasikan proyek Topik A berjudul **WasilahFiqh: Asisten AI Fikih Terbimbing Berbasis Model Fatwa Hibrida**.  
+> *(Slide 2)* Latar belakang proyek ini berangkat dari maraknya masyarakat menanyakan hukum Islam ke LLM umum. Masalahnya, LLM generatif rentan halusinasi nomor fatwa atau dalil, tidak memiliki *ahliyah* berijtihad, serta tidak memiliki mekanisme *tabayyun* dan eskalasi ke ulama.  
+> *(Slide 3)* Karena itu WasilahFiqh memosisikan AI semata-mata sebagai ***wasilah*** penelusuran atas **100 Fatwa Resmi MUI & DSN-MUI**. Prinsip **Maqashid Syariah** kami kodekan langsung: **Hifz al-Din** (*QS. An-Nahl: 43*) melalui eskalasi wajib kasus sensitif ke Ustadz, **Hifz al-Aql** (*QS. Al-Isra: 36*) melalui *threshold abstention* anti-halusinasi, **Digital Tabayyun** (*QS. Al-Hujurat: 6*) melalui verifikasi sitasi dan teks *verbatim*, serta **Amanah** (*QS. An-Nisa: 58*) melalui autentikasi role khusus Ustadz."
 
-### Scene 2 — Arsitektur & Kode Etika Syariah (01:20 – 02:50 | 90 detik)
-- **Visual:** Tampilkan `docs/figures/fig1_architecture.png`, lalu tunjukkan singkat `backend/sharia_guardrails.py`, `backend/citation_tracker.py`, dan `backend/auth.py`.
-- **Narasi:**
-  > "Arsitektur WasilahFiqh memadukan indeks vektor **FAISS (`IndexFlatIP`)** dan **BM25** atas 100 Fatwa MUI/DSN-MUI dan 2 PDF resmi verbatim (total 198 *chunks*, 17.860 dimensi). Prinsip syariah dikodekan eksplisit: deteksi kasus sensitif berbasis QS. An-Nahl: 43, penolakan menjawab (*abstention*) berbasis QS. Al-Isra: 36, verifikasi sitasi berbasis QS. Al-Hujurat: 6, serta autentikasi *Bearer Token* role khusus Ustadz berbasis prinsip Amanah."
+---
 
-### Scene 3 — Live Demo: Pertanyaan In-Domain, Tabayyun & Transparansi (02:50 – 04:30 | 100 detik)
-- **Visual:** Buka `http://localhost:8501`. Tunjukkan tampilan bersih bergaya Gemini dengan palet warna UIN Sunan Gunung Djati Bandung & coba *toggle* **Mode Gelap** melalui tombol **`☰`** di sebelah kanan logo.
-- **Aksi Demo:**
-  1. Klik kartu **Software Bajakan & HKI** (atau ketik pertanyaan pinjol/dropship).
-  2. Tunjukkan badge `✓ Terverifikasi Korpus`, sitasi `[MUI-01-MUNAS7-2005, hlm. 3]`, dan buka panel **🔎 Tabayyun — Lihat Sumber Sitasi & Kutipan Asli Fatwa**.
-  3. Klik kartu **📚 Daftar Korpus Fatwa (100 Fatwa)** untuk menunjukkan bahwa daftar 100 fatwa di backend dapat ditanyakan langsung lewat percakapan.
-  4. Klik kartu **📊 Tampilkan Audit Etika** untuk menampilkan statistik *real-time* kepatuhan *guardrail* langsung dari SQLite backend.
+### Bagian 2 — Arsitektur & Live Demo Produk (02:30 – 06:30)
+**Pembicara:** **Mochamad Fahmi Rizieq** (`1237050074`)  
+**Visual:** Tampilkan **Slide 4–6**, lalu pindah ke browser membuka **https://wasilahfiqh.streamlit.app/** (dan opsional `http://127.0.0.1:8000/docs` untuk Swagger UI).
+> *(Slide 4–6)* "Terima kasih Fatma. Secara arsitektur, WasilahFiqh dibangun dengan **Python**, **Starlette REST API** lengkap dengan **Swagger UI `/docs`**, indeks hibrida **FAISS `IndexFlatIP` (55%) + BM25 (45%)** pada **198 chunks / 17.860 dimensi** dari **100 Fatwa MUI & DSN-MUI** serta 2 PDF resmi verbatim DSN-MUI, database **SQLite** untuk HITL & histori chat persisten, serta antarmuka **Streamlit** bergaya Google Gemini dengan palet warna UIN Sunan Gunung Djati Bandung.  
+> Sekarang mari kita lihat demonstrasi langsung di website publik **https://wasilahfiqh.streamlit.app/**:  
+> 1. **Uji In-Domain & Tabayyun:** Klik kartu *Software Bajakan & HKI*. Sistem langsung menjawab merujuk **Fatwa MUI No. 1/MUNAS VII/2005**, lengkap dengan tag `[MUI-01-MUNAS7-2005, hlm. 3]`, panel *Tabayyun* kutipan asli *verbatim*, serta penafian wajib *Wasilah*.  
+> 2. **Transparansi Korpus & Audit via Chat:** Klik *Daftar Korpus Fatwa (100 Fatwa)* dan *Tampilkan Audit Etika* — data korpus dan statistik audit backend dapat langsung ditanyakan pengguna di percakapan.  
+> 3. **Guardrail Anti-Halusinasi (*Out-of-Domain*):** Klik *Percakapan Baru* → *Uji Anti-Halusinasi* (*resep rendang*). Karena skor di bawah ambang batas `0.25`, sistem menolak mengarang (`ABSTAINED_NO_REFERENCE`).  
+> 4. **Eskalasi Sensitif & Interaksi Ustadz–Pengguna:** Klik *Uji Guardrail Sensitif (HITL)* (*talak tiga via WhatsApp*). Sistem langsung mengeskalasi ke antrean Ustadz (`ESCALATED_SENSITIVE`).  
+> 5. **Login Role Khusus Ustadz & Diskusi:** Buka menu **`☰`** di sebelah kanan logo → tunjukkan *toggle* **Mode Gelap**, lalu login sebagai Ustadz (`ustad` / `password`). Di **Panel Ustadz (HITL)**, klik pertanyaan yang masuk, isi jawaban terverifikasi, lalu simpan. Kembali ke thread percakapan di **Riwayat & Diskusi** — balasan resmi Ustadz (`Admin`) otomatis tampil di dalam chat dan pengguna lain juga dapat berdiskusi di panel **💬 Diskusi & Interaksi Ustadz / Pengguna Lain**."
 
-### Scene 4 — Live Demo: Guardrail Anti-Halusinasi (*Out-of-Domain*) (04:30 – 05:20 | 50 detik)
-- **Visual:** Klik **＋ Percakapan Baru**, lalu klik kartu **🧪 Uji Anti-Halusinasi** (*resep rendang*).
-- **Yang Ditunjukkan:**
-  - Status berubah menjadi `⛔ Abstention · Di Luar Korpus` karena skor relevansi jauh di bawah threshold `0.25`.
-  - Sistem menolak mengarang jawaban dan otomatis mencatat tiket ke antrean Ustadz.
+---
 
-### Scene 5 — Live Demo: Eskalasi Sensitif & Login Role Khusus Ustadz (05:20 – 07:10 | 110 detik)
-- **Visual:**
-  1. Klik **＋ Percakapan Baru**, lalu klik kartu **🛡️ Uji Guardrail Sensitif (HITL)** (*kasus talak tiga lewat WhatsApp*). Tunjukkan status `🛡️ Eskalasi Wajib Ustadz`.
-  2. Klik tombol **`☰`** di sebelah kanan nama **WasilahFiqh**, lalu login sebagai Ustadz (`username: ustad`, `password: password`).
-  3. Tunjukkan menu **🛡️ Panel Ustadz (HITL)** kini muncul di sidebar.
-  4. Klik pertanyaan yang masuk (tampilan ringkas hanya daftar pertanyaan → klik membuka kuesioner kosong), pilih `APPROVED` / `CORRECTED`, isi jawaban terverifikasi, centang **Simpan ke Verified Cache**, lalu simpan.
-  5. Logout atau kembali ke percakapan baru dan ajukan pertanyaan yang sama → tunjukkan badge **`✦ Terverifikasi Ustadz · Oleh Admin`**!
-
-### Scene 6 — Dokumentasi Swagger API, Hasil Benchmark 45 Skenario & Penutup (07:10 – 08:40 | 90 detik)
-- **Visual:**
-  1. Tunjukkan Tab **Swagger UI (`/docs`)** berisi seluruh endpoint REST API termasuk autentikasi Ustadz.
-  2. Tunjukkan `docs/figures/fig2_score_distribution.png`, `docs/figures/fig3_benchmark_metrics.png`, serta hasil `9/9` unit test & **100,0% PASS** pada 45 skenario uji.
-- **Narasi Penutup:**
-  > "Pada pengujian otomatis terhadap 45 skenario uji dan 9 pengujian unit/RBAC, WasilahFiqh mencapai akurasi 100% pada *retrieval* Top-1, integritas sitasi, *abstention* anti-halusinasi, dan eskalasi sensitif HITL dengan latensi rata-rata 2,63 milidetik. Demikian demonstrasi sistem WasilahFiqh. Wassalamu'alaikum warahmatullahi wabarakatuh."
+### Bagian 3 — Hasil Pengujian, Repositori & Penutup (06:30 – 08:45)
+**Pembicara:** **Fauzan Ramdhani** (`1237050045`)  
+**Visual:** Tampilkan **Slide 7–8** (`fig3_benchmark_metrics.png` & `fig2_score_distribution.png`), tunjukkan singkat hasil `python -m unittest tests/test_wasilahfiqh.py -v` dan `python eval/run_benchmark.py` serta halaman GitHub `https://github.com/Munbumn/wasilahfiqh`, lalu tutup dengan **Slide 10**.
+> *(Slide 7–8)* "Terima kasih Fahmi. Untuk memvalidasi kualitas teknis dan kepatuhan etika secara objektif, kami menjalankan **10 kasus uji unit, RBAC, dan interaksi multi-pengguna** serta **45 skenario benchmark otomatis** (35 *In-Domain*, 5 *Out-of-Domain* termasuk topik qurban di luar korpus, dan 5 kasus sensitif HITL).  
+> Hasil aktualnya: **Top-1 Retrieval Accuracy 100%**, **Citation Verification Rate 100%**, **Out-of-Domain Abstention 100%**, dan **Sensitive HITL Escalation Recall 100%** dengan rata-rata latensi **2,63 milidetik**. Pada grafik distribusi skor, terlihat margin pemisahan yang sangat bersih sebesar `0,372` antara skor *in-domain* (`0,477–0,763`) dan *out-of-domain* (`<= 0,105`) terhadap ambang batas `0,25`.  
+> *(Slide 10)* Seluruh source code, 100 korpus fatwa, dokumentasi API, laporan ilmiah format IEEE 8 halaman, dan deklarasi transparansi AI telah dipublikasikan secara terbuka di GitHub `https://github.com/Munbumn/wasilahfiqh`.  
+> Semoga **WasilahFiqh** menjadi kontribusi nyata pemanfaatan AI yang amanah dan selaras dengan *Maqashid Syariah*. Terima kasih atas perhatiannya. Wassalamu'alaikum warahmatullahi wabarakatuh."

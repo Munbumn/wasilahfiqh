@@ -34,9 +34,32 @@
 
 ---
 
-## 🏗️ Arsitektur Sistem
+## 🏗️ Arsitektur Sistem & Arsitektur Dependensi
 
 ![Arsitektur Sistem WasilahFiqh](docs/figures/fig1_architecture.png)
+
+### Arsitektur Dependensi Perangkat Lunak
+```mermaid
+graph TD
+    UI["Frontend Layer<br/>streamlit · altair · pandas · requests"] --> API["API & Auth Layer<br/>starlette · uvicorn · pydantic · pydantic-settings"]
+    UI -. "Mode Terintegrasi" .-> SVC["Core RAG & Sharia Service<br/>sharia_guardrails · citation_tracker · rag_service"]
+    API --> SVC
+    SVC --> VS["Hybrid Retrieval Layer<br/>faiss-cpu · numpy · scipy"]
+    SVC --> PDF["Document Ingestion Layer<br/>pymupdf (fitz)"]
+    SVC --> DB["Persistence, HITL & Multi-User Chat<br/>sqlite3 (built-in)"]
+    SVC --> LLM["Grounded LLM Adapter<br/>local_extractive · google-genai · groq"]
+```
+
+| Lapisan | Dependensi Utama | Peran Teknis |
+| :--- | :--- | :--- |
+| **Presentation (UI)** | `streamlit`, `requests`, `pandas`, `altair` | Antarmuka web bergaya Gemini (Mode Terang & Gelap), histori chat persisten, diskusi multi-pengguna & Panel Ustadz. |
+| **API & Validation** | `starlette`, `uvicorn`, `pydantic`, `pydantic-settings`, `python-multipart` | Server REST API ASGI, validasi kontrak skema JSON, unggah PDF, & dokumentasi OpenAPI 3.0 (`/docs`). |
+| **Vector & Lexical Search** | `faiss-cpu`, `numpy`, `scipy` | Indeks vektor kosinus `faiss.IndexFlatIP` (17.860 dimensi) + pembobotan leksikal BM25. |
+| **PDF Ingestion** | `pymupdf` | Ekstraksi teks PDF Fatwa resmi MUI/DSN-MUI dengan pelestarian nomor halaman. |
+| **Persistence & Security** | `sqlite3`, `hashlib`, `hmac`, `secrets` | Persistensi antrean HITL, *Verified Cache*, histori chat lintas pengguna, audit trail, & token RBAC Ustadz. |
+| **LLM Generation** | `google-genai`, `groq` *(opsional)* | Adaptor LLM cloud dengan *Strict Grounding* + *fallback* deterministik `local_extractive` (0% halusinasi). |
+
+> Dokumentasi endpoint lengkap dengan contoh payload Request/Response tersedia di [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md) dan interaktif di `/docs` (Swagger UI).
 
 ---
 
