@@ -15,7 +15,13 @@ from backend.auth import ustadz_auth
 from backend.config import settings
 from backend.openapi_spec import SWAGGER_HTML, build_openapi_spec
 from backend.rag_service import WasilahFiqhService
-from backend.schemas import AskRequest, EscalateRequest, ReviewRequest, UstadzLoginRequest
+from backend.schemas import (
+    AskRequest,
+    EscalateRequest,
+    ReviewRequest,
+    ThreadCommentRequest,
+    UstadzLoginRequest,
+)
 
 
 def _extract_bearer_token(request: Request) -> Optional[str]:
@@ -144,7 +150,55 @@ def create_app(service: Optional[WasilahFiqhService] = None) -> Starlette:
         )
         if not updated:
             return JSONResponse({"detail": f"Tiket HITL #{ticket_id} tidak ditemukan."}, status_code=404)
+        rag_service.hitl_db.sync_ustadz_review_to_session(
+            ticket_id=ticket_id,
+            reviewer_name=authenticated_reviewer,
+            action=rev_req.action,
+            verified_answer=rev_req.verified_answer,
+            reviewer_notes=rev_req.reviewer_notes,
+        )
         return JSONResponse(updated)
+
+    async def list_sessions_endpoint(request: Request) -> JSONResponse:
+        limit = int(request.query_params.get("limit", "30"))
+        sessions = rag_service.hitl_db.list_chat_sessions(limit=limit)
+        return JSONResponse({"sessions": sessions, "total": len(sessions)})
+
+    async def get_session_endpoint(request: Request) -> JSONResponse:
+        session_id = request.path_params["session_id"]
+        detail = rag_service.hitl_db.get_session_detail(session_id)
+        if not detail:
+            return JSONResponse({"detail": "Sesi percakapan tidak ditemukan."}, status_code=404)
+        return JSONResponse(detail)
+
+    async def add_comment_endpoint(request: Request) -> JSONResponse:
+        session_id = request.path_params["session_id"]
+        if not rag_service.hitl_db.get_session_detail(session_id):
+            return JSONResponse({"detail": "Sesi percakapan tidak ditemukan."}, status_code=404)
+        try:
+            payload = await request.json()
+            req_comment = ThreadCommentRequest.model_validate(payload)
+        except ValidationError as exc:
+            return JSONResponse({"detail": exc.errors()}, status_code=422)
+        except Exception:
+            return JSONResponse({"detail": "Body JSON tidak valid."}, status_code=400)
+
+        # Jika memakai token Ustadz valid, otomatis tandai role='ustadz' & nama sesuai akun
+        session_auth = ustadz_auth.validate_token(_extract_bearer_token(request))
+        if session_auth and session_auth.get("role") == "ustadz":
+            author_name = session_auth["display_name"]
+            author_role = "ustadz"
+        else:
+            author_name = req_comment.author_name
+            author_role = "pengguna"
+
+        saved = rag_service.hitl_db.add_thread_comment(
+            session_id=session_id,
+            author_name=author_name,
+            author_role=author_role,
+            content=req_comment.content,
+        )
+        return JSONResponse(saved, status_code=201)
 
     async def list_corpus_endpoint(_request: Request) -> JSONResponse:
         docs = rag_service.list_documents()
@@ -212,6 +266,9 @@ def create_app(service: Optional[WasilahFiqhService] = None) -> Starlette:
         Route("/api/v1/hitl/escalate", escalate_endpoint, methods=["POST"]),
         Route("/api/v1/hitl/queue", list_hitl_endpoint, methods=["GET"]),
         Route("/api/v1/hitl/{ticket_id:int}/review", review_hitl_endpoint, methods=["POST"]),
+        Route("/api/v1/sessions", list_sessions_endpoint, methods=["GET"]),
+        Route("/api/v1/sessions/{session_id:str}", get_session_endpoint, methods=["GET"]),
+        Route("/api/v1/sessions/{session_id:str}/comments", add_comment_endpoint, methods=["POST"]),
         Route("/api/v1/corpus/documents", list_corpus_endpoint, methods=["GET"]),
         Route("/api/v1/corpus/upload-pdf", upload_pdf_endpoint, methods=["POST"]),
         Route("/api/v1/corpus/reindex", reindex_endpoint, methods=["POST"]),

@@ -129,6 +129,13 @@ class UstadzLoginResponse(BaseModel):
     role: str
 
 
+class ThreadCommentRequest(BaseModel):
+    """Payload komentar interaksi antar pengguna atau Ustadz pada suatu percakapan."""
+
+    author_name: str = Field(..., min_length=1, max_length=100)
+    content: str = Field(..., min_length=2, max_length=2000)
+
+
 class CorpusDocumentSummary(BaseModel):
     """Ringkasan dokumen fatwa yang terindeks di korpus."""
 

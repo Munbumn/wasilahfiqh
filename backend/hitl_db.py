@@ -75,6 +75,33 @@ class HITLDatabase:
                     source_ticket_id INTEGER,
                     updated_at TEXT NOT NULL
                 );
+
+                CREATE TABLE IF NOT EXISTS chat_sessions (
+                    session_id TEXT PRIMARY KEY,
+                    title TEXT NOT NULL,
+                    creator_name TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS chat_messages (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    session_id TEXT NOT NULL,
+                    user_name TEXT NOT NULL,
+                    question TEXT NOT NULL,
+                    response_json TEXT NOT NULL,
+                    hitl_ticket_id INTEGER,
+                    created_at TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS thread_comments (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    session_id TEXT NOT NULL,
+                    author_name TEXT NOT NULL,
+                    author_role TEXT NOT NULL,
+                    content TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
                 """
             )
 
@@ -274,3 +301,200 @@ class HITLDatabase:
             "hitl_pending": hitl_breakdown.get("PENDING", 0),
             "verified_cache_count": verified_cache_count,
         }
+
+    # ---------------- PERSISTENT MULTI-USER CHAT & INTERACTION ----------------
+
+    def save_chat_turn(
+        self,
+        session_id: Optional[str],
+        user_name: str,
+        question: str,
+        response_dict: Dict[str, Any],
+    ) -> str:
+        """Menyimpan percakapan secara persisten di SQLite agar dapat diakses lintas pengguna & sesi."""
+        import uuid
+
+        now = self._now_iso()
+        hitl_ticket_id = response_dict.get("hitl_ticket_id")
+        with self._connect() as conn:
+            if not session_id:
+                session_id = f"s_{uuid.uuid4().hex[:10]}"
+                conn.execute(
+                    """
+                    INSERT INTO chat_sessions (session_id, title, creator_name, created_at, updated_at)
+                    VALUES (?, ?, ?, ?, ?)
+                    """,
+                    (session_id, question.strip(), user_name, now, now),
+                )
+            else:
+                exists = conn.execute(
+                    "SELECT 1 FROM chat_sessions WHERE session_id = ?",
+                    (session_id,),
+                ).fetchone()
+                if not exists:
+                    conn.execute(
+                        """
+                        INSERT INTO chat_sessions (session_id, title, creator_name, created_at, updated_at)
+                        VALUES (?, ?, ?, ?, ?)
+                        """,
+                        (session_id, question.strip(), user_name, now, now),
+                    )
+                else:
+                    conn.execute(
+                        "UPDATE chat_sessions SET updated_at = ? WHERE session_id = ?",
+                        (now, session_id),
+                    )
+
+            conn.execute(
+                """
+                INSERT INTO chat_messages (
+                    session_id, user_name, question, response_json, hitl_ticket_id, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    session_id,
+                    user_name,
+                    question,
+                    json.dumps(response_dict, ensure_ascii=False),
+                    hitl_ticket_id,
+                    now,
+                ),
+            )
+        return session_id
+
+    def attach_ticket_to_message(self, session_id: str, query_id: int, ticket_id: int) -> None:
+        """Menautkan tiket HITL manual ke pesan chat tersimpan agar balasan Ustadz tampil di thread."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT id, response_json FROM chat_messages WHERE session_id = ? ORDER BY id DESC",
+                (session_id,),
+            ).fetchall()
+            for r in rows:
+                data = json.loads(r["response_json"])
+                if data.get("query_id") == query_id:
+                    data["hitl_ticket_id"] = ticket_id
+                    conn.execute(
+                        "UPDATE chat_messages SET hitl_ticket_id = ?, response_json = ? WHERE id = ?",
+                        (ticket_id, json.dumps(data, ensure_ascii=False), r["id"]),
+                    )
+                    break
+
+    def list_chat_sessions(self, limit: int = 30) -> List[Dict[str, Any]]:
+        """Daftar seluruh sesi percakapan persisten (lintas pengguna) beserta jumlah komentar & status verifikasi."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT
+                    s.session_id,
+                    s.title,
+                    s.creator_name,
+                    s.created_at,
+                    s.updated_at,
+                    (SELECT COUNT(*) FROM chat_messages m WHERE m.session_id = s.session_id) AS message_count,
+                    (SELECT COUNT(*) FROM thread_comments c WHERE c.session_id = s.session_id) AS comment_count
+                FROM chat_sessions s
+                ORDER BY s.updated_at DESC
+                LIMIT ?
+                """,
+                (limit,),
+            ).fetchall()
+            return [dict(r) for r in rows]
+
+    def get_session_detail(self, session_id: str) -> Optional[Dict[str, Any]]:
+        """Mengambil detail sesi percakapan, pesan lengkap beserta status review Ustadz terbaru, dan komentar diskusi."""
+        with self._connect() as conn:
+            sess = conn.execute(
+                "SELECT * FROM chat_sessions WHERE session_id = ?",
+                (session_id,),
+            ).fetchone()
+            if not sess:
+                return None
+
+            msg_rows = conn.execute(
+                "SELECT * FROM chat_messages WHERE session_id = ? ORDER BY id ASC",
+                (session_id,),
+            ).fetchall()
+            messages: List[Dict[str, Any]] = []
+            for m in msg_rows:
+                item = json.loads(m["response_json"])
+                item["message_id"] = m["id"]
+                item["asked_by"] = m["user_name"]
+                item["asked_at"] = m["created_at"]
+                tid = m["hitl_ticket_id"] or item.get("hitl_ticket_id")
+                if tid:
+                    t_row = conn.execute(
+                        "SELECT status, reviewer_name, verified_answer, reviewer_notes, reviewed_at "
+                        "FROM hitl_queue WHERE ticket_id = ?",
+                        (tid,),
+                    ).fetchone()
+                    if t_row:
+                        item["hitl_review"] = dict(t_row)
+                messages.append(item)
+
+            comment_rows = conn.execute(
+                "SELECT * FROM thread_comments WHERE session_id = ? ORDER BY id ASC",
+                (session_id,),
+            ).fetchall()
+            comments = [dict(c) for c in comment_rows]
+
+            result = dict(sess)
+            result["messages"] = messages
+            result["comments"] = comments
+            return result
+
+    def add_thread_comment(
+        self,
+        session_id: str,
+        author_name: str,
+        author_role: str,
+        content: str,
+    ) -> Dict[str, Any]:
+        """Menambahkan komentar/tanggapan antar pengguna atau balasan langsung Ustadz pada suatu sesi percakapan."""
+        now = self._now_iso()
+        role_clean = "ustadz" if author_role.lower() == "ustadz" else "pengguna"
+        with self._connect() as conn:
+            cur = conn.execute(
+                """
+                INSERT INTO thread_comments (session_id, author_name, author_role, content, created_at)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (session_id, author_name.strip(), role_clean, content.strip(), now),
+            )
+            conn.execute(
+                "UPDATE chat_sessions SET updated_at = ? WHERE session_id = ?",
+                (now, session_id),
+            )
+            row = conn.execute(
+                "SELECT * FROM thread_comments WHERE id = ?",
+                (int(cur.lastrowid),),
+            ).fetchone()
+            return dict(row)
+
+    def sync_ustadz_review_to_session(
+        self,
+        ticket_id: int,
+        reviewer_name: str,
+        action: str,
+        verified_answer: str,
+        reviewer_notes: str = "",
+    ) -> Optional[str]:
+        """Menyinkronkan balasan resmi Ustadz dari Panel HITL langsung ke diskusi thread percakapan terkait."""
+        with self._connect() as conn:
+            msg = conn.execute(
+                "SELECT session_id FROM chat_messages WHERE hitl_ticket_id = ? ORDER BY id DESC LIMIT 1",
+                (ticket_id,),
+            ).fetchone()
+            if not msg:
+                return None
+            session_id = msg["session_id"]
+
+        body = f"[{action}] {verified_answer.strip()}"
+        if reviewer_notes.strip():
+            body += f"\n\nCatatan Dalil: {reviewer_notes.strip()}"
+        self.add_thread_comment(
+            session_id=session_id,
+            author_name=reviewer_name,
+            author_role="ustadz",
+            content=body,
+        )
+        return session_id

@@ -286,6 +286,54 @@ class TestWasilahFiqhCore(unittest.TestCase):
         self.assertEqual(reviewed_data["status"], "APPROVED")
         self.assertEqual(reviewed_data["reviewer_name"], "Admin")
 
+    def test_persistent_chat_history_and_multiuser_ustadz_interaction(self) -> None:
+        # 1. Pengguna Budi mengajukan pertanyaan sensitif (otomatis dapat tiket HITL)
+        r1 = self.service.ask(
+            AskRequest(question="Suami mengucapkan talak tiga lewat chat, bagaimana hukumnya?", user_name="Budi")
+        )
+        sid = self.hitl_db.save_chat_turn(None, "Budi", r1.question, r1.model_dump())
+        self.assertTrue(sid.startswith("s_"))
+        self.assertIsNotNone(r1.hitl_ticket_id)
+
+        # 2. Pengguna lain (Siti) ikut berkomentar di thread Budi lewat REST API
+        status, body = self._call_asgi(
+            "POST",
+            f"/api/v1/sessions/{sid}/comments",
+            body={"author_name": "Siti", "content": "Saya juga ingin tahu pendapat ulama soal kasus ini."},
+        )
+        self.assertEqual(status, 201)
+        self.assertEqual(json.loads(body)["author_role"], "pengguna")
+
+        # 3. Ustadz login & memverifikasi tiket -> balasan Ustadz otomatis tersinkron ke thread
+        status, body = self._call_asgi(
+            "POST",
+            "/api/v1/auth/ustadz/login",
+            body={"username": "ustad", "password": "password"},
+        )
+        token = json.loads(body)["token"]
+        status, _ = self._call_asgi(
+            "POST",
+            f"/api/v1/hitl/{r1.hitl_ticket_id}/review",
+            body={
+                "action": "CORRECTED",
+                "verified_answer": "Kasus talak via pesan tertulis perlu klarifikasi niat di KUA/Pengadilan Agama.",
+                "reviewer_notes": "Merujuk Kompilasi Hukum Islam & fatwa ulama.",
+                "add_to_verified_cache": True,
+            },
+            extra_headers=[(b"authorization", f"Bearer {token}".encode("utf-8"))],
+        )
+        self.assertEqual(status, 200)
+
+        # 4. Ambil detail sesi -> memuat histori pesan, balasan resmi Ustadz, dan komentar lintas pengguna
+        status, body = self._call_asgi("GET", f"/api/v1/sessions/{sid}")
+        self.assertEqual(status, 200)
+        detail = json.loads(body)
+        self.assertEqual(len(detail["messages"]), 1)
+        self.assertEqual(detail["messages"][0]["hitl_review"]["reviewer_name"], "Admin")
+        self.assertEqual(len(detail["comments"]), 2)
+        self.assertEqual(detail["comments"][0]["author_name"], "Siti")
+        self.assertEqual(detail["comments"][1]["author_role"], "ustadz")
+
 
 if __name__ == "__main__":
     unittest.main()

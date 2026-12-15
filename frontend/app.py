@@ -55,10 +55,7 @@ st.set_page_config(
 def _init_state() -> None:
     defaults: Dict[str, Any] = {
         "active_page": "chat",
-        "chat_sessions": {},       # {session_id: {"title": str, "messages": list}}
-        "session_order": [],       # [session_id, ...] (terbaru di awal)
-        "active_session_id": None, # None berarti kanvas percakapan baru kosong
-        "session_counter": 0,
+        "active_session_id": None,  # None berarti kanvas percakapan baru kosong
         "pending_prompt": None,
         "ustadz_session": None,
         "user_name_val": "Mahasiswa TI",
@@ -73,29 +70,6 @@ def _init_state() -> None:
 
 
 _init_state()
-
-
-def _get_active_messages() -> List[Dict[str, Any]]:
-    sid = st.session_state.get("active_session_id")
-    if sid and sid in st.session_state["chat_sessions"]:
-        return st.session_state["chat_sessions"][sid]["messages"]
-    return []
-
-
-def _append_message_to_session(result: Dict[str, Any]) -> None:
-    """Menambahkan pesan ke sesi aktif; hanya membuat entri baru di 'Terbaru' jika memulai percakapan baru."""
-    sid = st.session_state.get("active_session_id")
-    if not sid or sid not in st.session_state["chat_sessions"]:
-        st.session_state["session_counter"] += 1
-        sid = f"chat_{st.session_state['session_counter']}"
-        st.session_state["chat_sessions"][sid] = {
-            "title": result["question"],
-            "messages": [result],
-        }
-        st.session_state["session_order"].insert(0, sid)
-        st.session_state["active_session_id"] = sid
-    else:
-        st.session_state["chat_sessions"][sid]["messages"].append(result)
 
 
 # ---------------- DYNAMIC LIGHT / DARK THEME CSS (UIN PALETTE) ----------------
@@ -1033,16 +1007,73 @@ def call_review_hitl(
     session = ustadz_auth.validate_token(token)
     if not session:
         raise PermissionError("Sesi role Ustadz tidak valid. Silakan login ulang di menu ☰.")
-    return (
-        get_local_service().hitl_db.review_hitl_ticket(
+    svc = get_local_service()
+    updated = svc.hitl_db.review_hitl_ticket(
+        ticket_id=ticket_id,
+        reviewer_name=session["display_name"],
+        action=action,
+        verified_answer=verified_answer,
+        reviewer_notes=reviewer_notes,
+        add_to_verified_cache=add_to_cache,
+    )
+    if updated:
+        svc.hitl_db.sync_ustadz_review_to_session(
             ticket_id=ticket_id,
             reviewer_name=session["display_name"],
             action=action,
             verified_answer=verified_answer,
             reviewer_notes=reviewer_notes,
-            add_to_verified_cache=add_to_cache,
         )
-        or {}
+    return updated or {}
+
+
+def call_list_sessions(use_api: bool, api_url: str, limit: int = 25) -> List[Dict[str, Any]]:
+    if use_api:
+        try:
+            resp = requests.get(f"{api_url.rstrip('/')}/api/v1/sessions", params={"limit": limit}, timeout=10)
+            resp.raise_for_status()
+            return resp.json().get("sessions", [])
+        except Exception:
+            return []
+    return get_local_service().hitl_db.list_chat_sessions(limit=limit)
+
+
+def call_get_session(use_api: bool, api_url: str, session_id: str) -> Optional[Dict[str, Any]]:
+    if use_api:
+        try:
+            resp = requests.get(f"{api_url.rstrip('/')}/api/v1/sessions/{session_id}", timeout=10)
+            if resp.status_code == 200:
+                return resp.json()
+            return None
+        except Exception:
+            return None
+    return get_local_service().hitl_db.get_session_detail(session_id)
+
+
+def call_add_comment(
+    use_api: bool,
+    api_url: str,
+    session_id: str,
+    author_name: str,
+    author_role: str,
+    content: str,
+    ustadz_token: Optional[str] = None,
+) -> Dict[str, Any]:
+    if use_api:
+        headers = {"Authorization": f"Bearer {ustadz_token}"} if ustadz_token else {}
+        resp = requests.post(
+            f"{api_url.rstrip('/')}/api/v1/sessions/{session_id}/comments",
+            headers=headers,
+            json={"author_name": author_name, "content": content},
+            timeout=10,
+        )
+        resp.raise_for_status()
+        return resp.json()
+    return get_local_service().hitl_db.add_thread_comment(
+        session_id=session_id,
+        author_name=author_name,
+        author_role=author_role,
+        content=content,
     )
 
 
@@ -1166,21 +1197,23 @@ with st.sidebar:
             st.session_state["active_page"] = "hitl"
             st.rerun()
 
-    # Terbaru: 1 entri per sesi percakapan (lanjutan chat di sesi sama tidak menambah item baru)
-    if st.session_state["session_order"]:
-        st.markdown('<div class="gem-recent-label">Terbaru</div>', unsafe_allow_html=True)
-        for sid in st.session_state["session_order"][:10]:
-            sess_obj = st.session_state["chat_sessions"].get(sid)
-            if not sess_obj:
-                continue
-            title_raw = sess_obj["title"]
-            short_title = title_raw[:28] + ("..." if len(title_raw) > 28 else "")
+    # Terbaru: Histori persisten SQLite lintas pengguna & Ustadz (1 percakapan = 1 item)
+    persistent_sessions = call_list_sessions(use_api_mode, api_url, limit=25)
+    if persistent_sessions:
+        st.markdown('<div class="gem-recent-label">Riwayat & Diskusi</div>', unsafe_allow_html=True)
+        for s_item in persistent_sessions:
+            sid = s_item["session_id"]
+            title_raw = s_item["title"]
+            creator = s_item.get("creator_name", "Pengguna")
+            c_cnt = int(s_item.get("comment_count", 0))
+            short_title = title_raw[:22] + ("..." if len(title_raw) > 22 else "")
+            comment_tag = f" · 💬{c_cnt}" if c_cnt > 0 else ""
             is_active = (
                 st.session_state["active_page"] == "chat"
                 and st.session_state.get("active_session_id") == sid
             )
             if st.button(
-                f"💬  {short_title}",
+                f"💬  {short_title} ({creator[:10]}{comment_tag})",
                 key=f"recent_sess_{sid}",
                 type="primary" if is_active else "secondary",
                 use_container_width=True,
@@ -1240,11 +1273,14 @@ def render_guardrail_pills(guardrail: Dict[str, Any], verified_by: str | None) -
 
 
 # ============================================================
-# PAGE 1: PERCAKAPAN
+# PAGE 1: PERCAKAPAN (HISTORI PERSISTEN + INTERAKSI USTADZ & PENGGUNA LAIN)
 # ============================================================
 if st.session_state["active_page"] == "chat":
     render_top_header("Asisten Fikih Terbimbing")
-    active_messages = _get_active_messages()
+    active_sid = st.session_state.get("active_session_id")
+    session_detail = call_get_session(use_api_mode, api_url, active_sid) if active_sid else None
+    active_messages = session_detail["messages"] if session_detail else []
+    active_comments = session_detail["comments"] if session_detail else []
 
     if not active_messages:
         display_who = (
@@ -1301,8 +1337,11 @@ if st.session_state["active_page"] == "chat":
             st.rerun()
 
     for idx, item in enumerate(active_messages):
+        asker_label = item.get("asked_by", user_name)
         st.markdown(
-            f'<div class="gem-user-row"><div class="gem-user-bubble">{escape(item["question"])}</div></div>',
+            f'<div class="gem-user-row"><div class="gem-user-bubble">'
+            f'<div style="font-size:0.72rem;opacity:0.78;margin-bottom:3px;">👤 {escape(str(asker_label))}</div>'
+            f'{escape(item["question"])}</div></div>',
             unsafe_allow_html=True,
         )
 
@@ -1359,9 +1398,30 @@ if st.session_state["active_page"] == "chat":
             unsafe_allow_html=True,
         )
 
+        # Tampilkan Balasan Resmi Ustadz langsung di dalam chat jika tiket HITL sudah diverifikasi
+        hitl_rev = item.get("hitl_review")
+        if hitl_rev and hitl_rev.get("status") in ("APPROVED", "CORRECTED", "REJECTED") and hitl_rev.get("verified_answer"):
+            notes_html = (
+                f"<div style='font-size:0.8rem;margin-top:6px;opacity:0.9;'>Catatan Dalil: {escape(str(hitl_rev['reviewer_notes']))}</div>"
+                if hitl_rev.get("reviewer_notes")
+                else ""
+            )
+            st.markdown(
+                f"""
+                <div class="gem-ustadz-badge" style="margin-top:0.65rem;padding:0.8rem 1rem;">
+                    <div style="font-weight:700;margin-bottom:5px;">
+                        🛡️ Balasan Resmi Ustadz ({escape(str(hitl_rev.get('reviewer_name', 'Admin')))}) · {escape(str(hitl_rev['status']))}
+                    </div>
+                    <div style="font-weight:400;line-height:1.58;">{escape(str(hitl_rev['verified_answer']))}</div>
+                    {notes_html}
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
         is_meta = item["guardrail"]["status"] in ("SYSTEM_TRANSPARENCY_CORPUS", "SYSTEM_TRANSPARENCY_AUDIT")
         if not item.get("hitl_ticket_id") and not is_meta:
-            if st.button("📨 Ajukan Verifikasi ke Ustadz (HITL)", key=f"esc_{st.session_state['active_session_id']}_{idx}_{item['query_id']}"):
+            if st.button("📨 Ajukan Verifikasi ke Ustadz (HITL)", key=f"esc_{active_sid}_{idx}_{item['query_id']}"):
                 ticket = call_escalate(
                     use_api_mode,
                     api_url,
@@ -1371,11 +1431,66 @@ if st.session_state["active_page"] == "chat":
                     user_name=user_name,
                     reason="Permintaan verifikasi manual oleh pengguna (Prinsip Tabayyun)",
                 )
-                item["hitl_ticket_id"] = ticket.get("ticket_id")
-                st.success(f"Pertanyaan diteruskan ke Panel Ustadz (Tiket #{ticket.get('ticket_id')}).")
+                tid = ticket.get("ticket_id")
+                if tid and active_sid:
+                    get_local_service().hitl_db.attach_ticket_to_message(active_sid, item["query_id"], int(tid))
+                st.success(f"Pertanyaan diteruskan ke Panel Ustadz (Tiket #{tid}).")
                 st.rerun()
 
         st.markdown('<div class="gem-divider"></div>', unsafe_allow_html=True)
+
+    # Panel Interaksi & Diskusi Antar Pengguna dan Ustadz pada Percakapan Aktif
+    if active_sid and session_detail:
+        with st.expander(f"💬 Diskusi & Interaksi Ustadz / Pengguna Lain ({len(active_comments)})", expanded=(len(active_comments) > 0)):
+            if not active_comments:
+                st.caption("Belum ada tanggapan. Ustadz maupun pengguna lain dapat berdiskusi atau menanggapi topik ini di bawah.")
+            else:
+                for cm in active_comments:
+                    is_ust = cm.get("author_role") == "ustadz"
+                    badge_cls = "pill-green" if is_ust else "pill-blue"
+                    role_lbl = f"🛡️ {cm['author_name']} (Ustadz)" if is_ust else f"👤 {cm['author_name']}"
+                    st.markdown(
+                        f"""
+                        <div class="gem-quote-card" style="border-left-color:{'var(--uin-green)' if is_ust else 'var(--uin-blue)'};">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                                <span class="gem-pill {badge_cls}">{escape(role_lbl)}</span>
+                                <span style="font-size:0.73rem;color:var(--text-muted);">{escape(str(cm.get('created_at', '')))}</span>
+                            </div>
+                            <div style="white-space:pre-wrap;">{escape(cm['content'])}</div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+
+            with st.form(f"comment_form_{active_sid}", clear_on_submit=True):
+                if ustadz_sess:
+                    reply_author = ustadz_sess["display_name"]
+                    reply_role = "ustadz"
+                    st.caption(f"Membalas sebagai **🛡️ {reply_author} (Ustadz)**")
+                else:
+                    reply_author = user_name
+                    reply_role = "pengguna"
+                    st.caption(f"Berdiskusi sebagai **👤 {reply_author}** (ubah nama di menu ☰)")
+                comment_text = st.text_area(
+                    "Tulis tanggapan atau balasan:",
+                    value="",
+                    placeholder="Tulis tanggapan, penjelasan tambahan, atau pertanyaan lanjutan untuk Ustadz & pengguna lain...",
+                    height=80,
+                )
+                if st.form_submit_button("💬 Kirim Tanggapan", type="primary"):
+                    if len(comment_text.strip()) < 2:
+                        st.warning("Tanggapan terlalu singkat.")
+                    else:
+                        call_add_comment(
+                            use_api_mode,
+                            api_url,
+                            session_id=active_sid,
+                            author_name=reply_author,
+                            author_role=reply_role,
+                            content=comment_text.strip(),
+                            ustadz_token=ustadz_sess.get("token") if ustadz_sess else None,
+                        )
+                        st.rerun()
 
     typed_prompt = st.chat_input("Tanyakan fikih ekonomi digital, HKI software, daftar korpus fatwa, atau audit etika...")
     active_prompt = st.session_state.pop("pending_prompt", None) or typed_prompt
@@ -1383,8 +1498,15 @@ if st.session_state["active_page"] == "chat":
     if active_prompt and active_prompt.strip():
         with st.spinner("✦ Menelusuri 100 korpus fatwa & menjalankan Guardrail Syariah..."):
             try:
-                result = call_ask(use_api_mode, api_url, active_prompt.strip(), user_name, use_verified_cache)
-                _append_message_to_session(result)
+                asker = ustadz_sess["display_name"] if ustadz_sess else user_name
+                result = call_ask(use_api_mode, api_url, active_prompt.strip(), asker, use_verified_cache)
+                new_sid = get_local_service().hitl_db.save_chat_turn(
+                    session_id=st.session_state.get("active_session_id"),
+                    user_name=asker,
+                    question=active_prompt.strip(),
+                    response_dict=result,
+                )
+                st.session_state["active_session_id"] = new_sid
                 st.rerun()
             except Exception as exc:
                 st.error(f"Terjadi kesalahan saat memproses pertanyaan: {exc}")
